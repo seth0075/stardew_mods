@@ -66,6 +66,8 @@ public sealed class GlassworksContentTests
     {
         JsonElement forge = ReadEntries("machines.json", "Data/Machines")["(BC)" + Prefix + "OrnamentalGlassForge"];
         JsonElement[] rules = forge.GetProperty("OutputRules").EnumerateArray().ToArray();
+        JsonElement[] dragons = ProductRules(rules, "GlassDragon");
+        JsonElement[] chalices = ProductRules(rules, "GildedChalice");
         int[] gems =
         {
             60, 62, 64, 66, 68, 70, 72, 80, 82, 84, 86,
@@ -73,26 +75,62 @@ public sealed class GlassworksContentTests
             552, 553, 554, 555, 559, 560, 561, 562, 563, 564, 565, 566, 575, 577, 578, 797
         };
         Assert.Equal(gems.Select(id => "(O)" + id).OrderBy(id => id),
-            Inputs(rules[0]).OrderBy(id => id));
-        Assert.Equal(new[] { "(O)334", "(O)335", "(O)336", "(O)337", "(O)910" }, Inputs(rules[1]));
-        Assert.Equal(new[] { "(O)74" }, Inputs(rules[2]));
+            dragons.SelectMany(Inputs).OrderBy(id => id));
+        Assert.Equal(new[] { "(O)334", "(O)335", "(O)336", "(O)337", "(O)910" },
+            chalices.SelectMany(Inputs));
+        JsonElement orb = Assert.Single(rules, rule =>
+            rule.GetProperty("OutputItem")[0].GetProperty("ItemId").GetString() == ObjectPrefix + "CelestialOrb");
+        Assert.Equal(new[] { "(O)74" }, Inputs(orb));
 
-        foreach (var (rule, product) in new[] { (rules[0], "GlassDragon"), (rules[1], "GildedChalice") })
+        foreach (JsonElement rule in dragons.Concat(chalices))
         {
+            string input = Assert.Single(Inputs(rule));
             JsonElement output = Assert.Single(rule.GetProperty("OutputItem").EnumerateArray());
-            Assert.Equal(ObjectPrefix + product, output.GetProperty("ItemId").GetString());
+            string product = output.GetProperty("ItemId").GetString()!.Contains("_GlassDragon_")
+                ? "GlassDragon" : "GildedChalice";
+            Assert.Equal(ObjectPrefix + product + "_" + input.Substring(3), output.GetProperty("ItemId").GetString());
             Assert.Equal("DROP_IN", output.GetProperty("PreserveId").GetString());
             Assert.True(output.GetProperty("CopyPrice").GetBoolean());
             Assert.Contains("{0}", output.GetProperty("ObjectInternalName").GetString()!);
-            Assert.Equal("%PRESERVED_DISPLAY_NAME %DISPLAY_NAME", output.GetProperty("ObjectDisplayName").GetString());
+            Assert.Equal("%PRESERVED_DISPLAY_NAME " + (product == "GlassDragon" ? "Glass Dragon" : "Gilded Chalice"),
+                output.GetProperty("ObjectDisplayName").GetString());
             JsonElement modifiers = output.GetProperty("PriceModifiers");
             Assert.Equal("Multiply", modifiers[0].GetProperty("Modification").GetString());
             Assert.Equal(3, modifiers[0].GetProperty("Amount").GetInt32());
             Assert.Equal("Add", modifiers[1].GetProperty("Modification").GetString());
             Assert.Equal(350, modifiers[1].GetProperty("Amount").GetInt32());
             Assert.False(output.TryGetProperty("CopyQuality", out _));
+            Assert.False(output.TryGetProperty("CopyColor", out _));
         }
-        Assert.Equal(ObjectPrefix + "CelestialOrb", rules[2].GetProperty("OutputItem")[0].GetProperty("ItemId").GetString());
+        Assert.Equal(40, dragons.Length);
+        Assert.Equal(5, chalices.Length);
+        Assert.Equal(46, rules.Length);
+    }
+
+    [Fact]
+    public void ColoredOrnamentsHaveDistinctCatalogEntriesAndValidSpriteTiles()
+    {
+        var items = ReadEntries("items.json", "Data/Objects");
+        var variants = items.Where(item => item.Key.StartsWith(Prefix + "GlassDragon_", StringComparison.Ordinal)
+            || item.Key.StartsWith(Prefix + "GildedChalice_", StringComparison.Ordinal)).ToArray();
+        Assert.Equal(45, variants.Length);
+        Assert.Equal(45, variants.Select(item => item.Value.GetProperty("DisplayName").GetString()).Distinct().Count());
+        Assert.Equal(Enumerable.Range(24, 45),
+            variants.Select(item => item.Value.GetProperty("SpriteIndex").GetInt32()).OrderBy(index => index));
+        foreach (var variant in variants)
+        {
+            Assert.Equal("Mods/{{ModId}}/objects", variant.Value.GetProperty("Texture").GetString());
+            Assert.Equal(-26, variant.Value.GetProperty("Category").GetInt32());
+        }
+        byte[] png = File.ReadAllBytes(ContentPath("assets", "objects.png"));
+        int width = BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16, 4));
+        int height = BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20, 4));
+        Assert.Equal(128, width);
+        Assert.Equal(144, height);
+        Assert.All(items.Values.Where(item => item.GetProperty("Texture").GetString() == "Mods/{{ModId}}/objects"),
+            item => Assert.InRange(item.GetProperty("SpriteIndex").GetInt32(), 0, width / 16 * (height / 16) - 1));
+        Assert.DoesNotContain(Prefix + "GlassDragon", items.Keys);
+        Assert.DoesNotContain(Prefix + "GildedChalice", items.Keys);
     }
 
     [Fact]
@@ -155,6 +193,10 @@ public sealed class GlassworksContentTests
 
     private static string[] Inputs(JsonElement rule) => rule.GetProperty("Triggers").EnumerateArray()
         .Select(trigger => trigger.GetProperty("RequiredItemId").GetString()!).ToArray();
+
+    private static JsonElement[] ProductRules(IEnumerable<JsonElement> rules, string product) =>
+        rules.Where(rule => rule.GetProperty("OutputItem")[0].GetProperty("ItemId").GetString()!
+            .StartsWith(ObjectPrefix + product + "_", StringComparison.Ordinal)).ToArray();
 
     private static Dictionary<string, JsonElement> ReadEntries(string file, string target)
     {

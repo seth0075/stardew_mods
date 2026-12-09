@@ -313,89 +313,1620 @@
           ],
           "OutputRules": [
             {
-              "Id": "{{ModId}}_GlassDragon",
+              "Id": "{{ModId}}_GlassDragon_60",
               "Triggers": [
-                { "Id": "Emerald", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)60", "RequiredCount": 1 },
-                { "Id": "Aquamarine", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)62", "RequiredCount": 1 },
-                { "Id": "Ruby", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)64", "RequiredCount": 1 },
-                { "Id": "Amethyst", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)66", "RequiredCount": 1 },
-                { "Id": "Topaz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)68", "RequiredCount": 1 },
-                { "Id": "Jade", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)70", "RequiredCount": 1 },
-                { "Id": "Diamond", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)72", "RequiredCount": 1 },
-                { "Id": "Quartz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)80", "RequiredCount": 1 },
-                { "Id": "FireQuartz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)82", "RequiredCount": 1 },
-                { "Id": "FrozenTear", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)84", "RequiredCount": 1 },
-                { "Id": "EarthCrystal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)86", "RequiredCount": 1 },
-                { "Id": "Alamite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)538", "RequiredCount": 1 },
-                { "Id": "Bixite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)539", "RequiredCount": 1 },
-                { "Id": "Baryte", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)540", "RequiredCount": 1 },
-                { "Id": "Aerinite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)541", "RequiredCount": 1 },
-                { "Id": "Calcite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)542", "RequiredCount": 1 },
-                { "Id": "Dolomite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)543", "RequiredCount": 1 },
-                { "Id": "Esperite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)544", "RequiredCount": 1 },
-                { "Id": "Fluorapatite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)545", "RequiredCount": 1 },
-                { "Id": "Geminite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)546", "RequiredCount": 1 },
-                { "Id": "Helvite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)547", "RequiredCount": 1 },
-                { "Id": "Jamborite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)548", "RequiredCount": 1 },
-                { "Id": "Jagoite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)549", "RequiredCount": 1 },
-                { "Id": "Kyanite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)550", "RequiredCount": 1 },
-                { "Id": "Malachite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)552", "RequiredCount": 1 },
-                { "Id": "Neptunite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)553", "RequiredCount": 1 },
-                { "Id": "LemonStone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)554", "RequiredCount": 1 },
-                { "Id": "Nekoite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)555", "RequiredCount": 1 },
-                { "Id": "Pyrite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)559", "RequiredCount": 1 },
-                { "Id": "OceanStone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)560", "RequiredCount": 1 },
-                { "Id": "GhostCrystal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)561", "RequiredCount": 1 },
-                { "Id": "Tigerseye", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)562", "RequiredCount": 1 },
-                { "Id": "Jasper", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)563", "RequiredCount": 1 },
-                { "Id": "Opal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)564", "RequiredCount": 1 },
-                { "Id": "FireOpal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)565", "RequiredCount": 1 },
-                { "Id": "Celestine", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)566", "RequiredCount": 1 },
-                { "Id": "Obsidian", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)575", "RequiredCount": 1 },
-                { "Id": "FairyStone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)577", "RequiredCount": 1 },
-                { "Id": "StarShards", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)578", "RequiredCount": 1 },
-                { "Id": "Pearl", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)797", "RequiredCount": 1 }
+                {
+                  "Id": "Emerald",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)60",
+                  "RequiredCount": 1
+                }
               ],
               "OutputItem": [
                 {
                   "Id": "GlassDragon",
-                  "ItemId": "(O){{ModId}}_GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_60",
                   "MinStack": 1,
                   "MaxStack": 1,
                   "ObjectInternalName": "{0} Glass Dragon",
-                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME %DISPLAY_NAME",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
                   "PreserveId": "DROP_IN",
                   "CopyPrice": true,
                   "PriceModifiers": [
-                    { "Id": "GemValue", "Modification": "Multiply", "Amount": 3 },
-                    { "Id": "GlassValue", "Modification": "Add", "Amount": 350 }
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
                   ]
                 }
               ],
               "MinutesUntilReady": 1440
             },
             {
-              "Id": "{{ModId}}_GildedChalice",
+              "Id": "{{ModId}}_GlassDragon_62",
               "Triggers": [
-                { "Id": "CopperBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)334", "RequiredCount": 1 },
-                { "Id": "IronBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)335", "RequiredCount": 1 },
-                { "Id": "GoldBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)336", "RequiredCount": 1 },
-                { "Id": "IridiumBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)337", "RequiredCount": 1 },
-                { "Id": "RadioactiveBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)910", "RequiredCount": 1 }
+                {
+                  "Id": "Aquamarine",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)62",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_62",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_64",
+              "Triggers": [
+                {
+                  "Id": "Ruby",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)64",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_64",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_66",
+              "Triggers": [
+                {
+                  "Id": "Amethyst",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)66",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_66",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_68",
+              "Triggers": [
+                {
+                  "Id": "Topaz",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)68",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_68",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_70",
+              "Triggers": [
+                {
+                  "Id": "Jade",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)70",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_70",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_72",
+              "Triggers": [
+                {
+                  "Id": "Diamond",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)72",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_72",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_80",
+              "Triggers": [
+                {
+                  "Id": "Quartz",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)80",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_80",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_82",
+              "Triggers": [
+                {
+                  "Id": "FireQuartz",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)82",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_82",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_84",
+              "Triggers": [
+                {
+                  "Id": "FrozenTear",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)84",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_84",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_86",
+              "Triggers": [
+                {
+                  "Id": "EarthCrystal",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)86",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_86",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_538",
+              "Triggers": [
+                {
+                  "Id": "Alamite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)538",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_538",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_539",
+              "Triggers": [
+                {
+                  "Id": "Bixite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)539",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_539",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_540",
+              "Triggers": [
+                {
+                  "Id": "Baryte",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)540",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_540",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_541",
+              "Triggers": [
+                {
+                  "Id": "Aerinite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)541",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_541",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_542",
+              "Triggers": [
+                {
+                  "Id": "Calcite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)542",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_542",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_543",
+              "Triggers": [
+                {
+                  "Id": "Dolomite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)543",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_543",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_544",
+              "Triggers": [
+                {
+                  "Id": "Esperite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)544",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_544",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_545",
+              "Triggers": [
+                {
+                  "Id": "Fluorapatite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)545",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_545",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_546",
+              "Triggers": [
+                {
+                  "Id": "Geminite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)546",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_546",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_547",
+              "Triggers": [
+                {
+                  "Id": "Helvite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)547",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_547",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_548",
+              "Triggers": [
+                {
+                  "Id": "Jamborite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)548",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_548",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_549",
+              "Triggers": [
+                {
+                  "Id": "Jagoite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)549",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_549",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_550",
+              "Triggers": [
+                {
+                  "Id": "Kyanite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)550",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_550",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_552",
+              "Triggers": [
+                {
+                  "Id": "Malachite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)552",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_552",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_553",
+              "Triggers": [
+                {
+                  "Id": "Neptunite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)553",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_553",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_554",
+              "Triggers": [
+                {
+                  "Id": "LemonStone",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)554",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_554",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_555",
+              "Triggers": [
+                {
+                  "Id": "Nekoite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)555",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_555",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_559",
+              "Triggers": [
+                {
+                  "Id": "Pyrite",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)559",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_559",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_560",
+              "Triggers": [
+                {
+                  "Id": "OceanStone",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)560",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_560",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_561",
+              "Triggers": [
+                {
+                  "Id": "GhostCrystal",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)561",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_561",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_562",
+              "Triggers": [
+                {
+                  "Id": "Tigerseye",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)562",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_562",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_563",
+              "Triggers": [
+                {
+                  "Id": "Jasper",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)563",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_563",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_564",
+              "Triggers": [
+                {
+                  "Id": "Opal",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)564",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_564",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_565",
+              "Triggers": [
+                {
+                  "Id": "FireOpal",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)565",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_565",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_566",
+              "Triggers": [
+                {
+                  "Id": "Celestine",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)566",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_566",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_575",
+              "Triggers": [
+                {
+                  "Id": "Obsidian",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)575",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_575",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_577",
+              "Triggers": [
+                {
+                  "Id": "FairyStone",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)577",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_577",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_578",
+              "Triggers": [
+                {
+                  "Id": "StarShards",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)578",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_578",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GlassDragon_797",
+              "Triggers": [
+                {
+                  "Id": "Pearl",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)797",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon_797",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Glass Dragon",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "GemValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GildedChalice_334",
+              "Triggers": [
+                {
+                  "Id": "CopperBar",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)334",
+                  "RequiredCount": 1
+                }
               ],
               "OutputItem": [
                 {
                   "Id": "GildedChalice",
-                  "ItemId": "(O){{ModId}}_GildedChalice",
+                  "ItemId": "(O){{ModId}}_GildedChalice_334",
                   "MinStack": 1,
                   "MaxStack": 1,
                   "ObjectInternalName": "{0} Gilded Chalice",
-                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME %DISPLAY_NAME",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Gilded Chalice",
                   "PreserveId": "DROP_IN",
                   "CopyPrice": true,
                   "PriceModifiers": [
-                    { "Id": "BarValue", "Modification": "Multiply", "Amount": 3 },
-                    { "Id": "GlassValue", "Modification": "Add", "Amount": 350 }
+                    {
+                      "Id": "BarValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GildedChalice_335",
+              "Triggers": [
+                {
+                  "Id": "IronBar",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)335",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GildedChalice",
+                  "ItemId": "(O){{ModId}}_GildedChalice_335",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Gilded Chalice",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Gilded Chalice",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "BarValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GildedChalice_336",
+              "Triggers": [
+                {
+                  "Id": "GoldBar",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)336",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GildedChalice",
+                  "ItemId": "(O){{ModId}}_GildedChalice_336",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Gilded Chalice",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Gilded Chalice",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "BarValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GildedChalice_337",
+              "Triggers": [
+                {
+                  "Id": "IridiumBar",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)337",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GildedChalice",
+                  "ItemId": "(O){{ModId}}_GildedChalice_337",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Gilded Chalice",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Gilded Chalice",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "BarValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
+                  ]
+                }
+              ],
+              "MinutesUntilReady": 1440
+            },
+            {
+              "Id": "{{ModId}}_GildedChalice_910",
+              "Triggers": [
+                {
+                  "Id": "RadioactiveBar",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)910",
+                  "RequiredCount": 1
+                }
+              ],
+              "OutputItem": [
+                {
+                  "Id": "GildedChalice",
+                  "ItemId": "(O){{ModId}}_GildedChalice_910",
+                  "MinStack": 1,
+                  "MaxStack": 1,
+                  "ObjectInternalName": "{0} Gilded Chalice",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME Gilded Chalice",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    {
+                      "Id": "BarValue",
+                      "Modification": "Multiply",
+                      "Amount": 3
+                    },
+                    {
+                      "Id": "GlassValue",
+                      "Modification": "Add",
+                      "Amount": 350
+                    }
                   ]
                 }
               ],
@@ -404,10 +1935,20 @@
             {
               "Id": "{{ModId}}_CelestialOrb",
               "Triggers": [
-                { "Id": "PrismaticShard", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)74", "RequiredCount": 1 }
+                {
+                  "Id": "PrismaticShard",
+                  "Trigger": "ItemPlacedInMachine",
+                  "RequiredItemId": "(O)74",
+                  "RequiredCount": 1
+                }
               ],
               "OutputItem": [
-                { "Id": "CelestialOrb", "ItemId": "(O){{ModId}}_CelestialOrb", "MinStack": 1, "MaxStack": 1 }
+                {
+                  "Id": "CelestialOrb",
+                  "ItemId": "(O){{ModId}}_CelestialOrb",
+                  "MinStack": 1,
+                  "MaxStack": 1
+                }
               ],
               "MinutesUntilReady": 4320
             }
