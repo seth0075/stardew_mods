@@ -1,0 +1,10 @@
+{
+  "InsectValley.Core_TerrariumMaker": {
+    "Name": "InsectValley.Core_TerrariumMaker",
+    "DisplayName": "Terrarium Maker",
+    "Description": "Makes insect terrariums using reinforced glass.",
+    "Price": 0,
+    "Texture": "Mods/InsectValley.Core/terrarium_maker",
+    "SpriteIndex": 0
+  }
+}

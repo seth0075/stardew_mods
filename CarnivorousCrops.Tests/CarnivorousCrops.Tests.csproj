@@ -21,6 +21,9 @@
     <None Include="..\[CP] Carnivorous Crops\manifest.json" Link="Content\Crops\manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\[CP] Carnivorous Crops\data\artisan_goods.json" Link="Content\Crops\data\artisan_goods.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\[CP] Carnivorous Crops\data\machines.json" Link="Content\Crops\data\machines.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\[CP] Glassworks\manifest.json" Link="Content\Glassworks\manifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\[CP] Glassworks\data\*.json" Link="Content\Glassworks\data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\[CP] Glassworks\assets\machines.png" Link="Content\Glassworks\assets\machines.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

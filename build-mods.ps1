@@ -64,7 +64,7 @@ try {
         }
     }
 
-    $glassworksPath = Join-Path $PSScriptRoot 'Glassworks'
+    $glassworksPath = Join-Path $PSScriptRoot '[CP] Glassworks'
     if (-not (Test-Path -LiteralPath (Join-Path $glassworksPath 'manifest.json') -PathType Leaf)) {
         throw "The Glassworks content pack manifest wasn't found at '$glassworksPath'."
     }

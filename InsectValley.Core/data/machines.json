@@ -1,0 +1,43 @@
+{
+  "(BC)InsectValley.Core_TerrariumMaker": {
+    "AdditionalConsumedItems": [
+      {
+        "ItemId": "(O)Glassworks.ContentPack_ReinforcedGlass",
+        "RequiredCount": 1,
+        "InvalidCountMessage": "Requires 1 Reinforced Glass."
+      }
+    ],
+    "OutputRules": [
+      {
+        "Id": "InsectValley.Core_Terrarium",
+        "Triggers": [
+          {
+            "Id": "Insect",
+            "Trigger": "ItemPlacedInMachine",
+            "RequiredTags": [ "carnivorousplants_insect" ],
+            "RequiredCount": 1
+          }
+        ],
+        "OutputItem": [
+          {
+            "Id": "Terrarium",
+            "ItemId": "InsectValley.Core_TERRARIUM DROP_IN_ID",
+            "ObjectInternalName": "{0} Terrarium",
+            "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME %DISPLAY_NAME",
+            "CopyPrice": true,
+            "PriceModifiers": [
+              {
+                "Id": "InsectValley.Core_TerrariumPrice",
+                "Modification": "Multiply",
+                "Amount": 3
+              }
+            ],
+            "PreserveId": "DROP_IN"
+          }
+        ],
+        "MinutesUntilReady": 1440
+      }
+    ],
+    "ShowNextIndexWhenReady": false
+  }
+}

@@ -14,12 +14,14 @@ public sealed class InsectValleyContentTests
     private const string InsectCustomFieldPrefix = "InsectValley.Core/";
 
     [Fact]
-    public void InsectValleyIsOneSmapiModAndDependsOnCarnivorousCrops()
+    public void InsectValleyIsOneSmapiModAndDependsOnCarnivorousCropsAndGlassworks()
     {
         using JsonDocument cropsManifest = ReadDocument("Crops/manifest.json");
+        using JsonDocument glassworksManifest = ReadDocument("Glassworks/manifest.json");
         using JsonDocument insectManifest = ReadDocument("Insect Valley/manifest.json");
 
         Assert.Equal("CarnivorousCrops.ContentPack", cropsManifest.RootElement.GetProperty("UniqueID").GetString());
+        Assert.Equal("Glassworks.ContentPack", glassworksManifest.RootElement.GetProperty("UniqueID").GetString());
         Assert.Equal("InsectValley.Core", insectManifest.RootElement.GetProperty("UniqueID").GetString());
         Assert.Equal("InsectValley.Core.dll", insectManifest.RootElement.GetProperty("EntryDll").GetString());
         Assert.False(insectManifest.RootElement.TryGetProperty("ContentPackFor", out _));
@@ -28,9 +30,51 @@ public sealed class InsectValleyContentTests
             dependency => dependency.GetProperty("UniqueID").GetString() == "CarnivorousCrops.ContentPack"
                 && dependency.GetProperty("IsRequired").GetBoolean()
         );
+        Assert.Contains(
+            insectManifest.RootElement.GetProperty("Dependencies").EnumerateArray(),
+            dependency => dependency.GetProperty("UniqueID").GetString() == glassworksManifest.RootElement.GetProperty("UniqueID").GetString()
+                && dependency.GetProperty("IsRequired").GetBoolean()
+        );
         Assert.Equal(268, ReadEntries("Insect Valley/data/insects.json", "Data/Objects").Count);
         Assert.Equal(7, ReadEntries("Insect Valley/data/bait.json", "Data/Objects").Count);
         Assert.Equal(2, ReadEntries("Insect Valley/data/tools.json", "Data/Tools").Count);
+    }
+
+    [Fact]
+    public void TerrariumMakerUsesInsectsAndReinforcedGlassForScaledArtisanProducts()
+    {
+        using JsonDocument machines = ReadDocument("Insect Valley/data/machines.json");
+        JsonElement maker = machines.RootElement.GetProperty("(BC)InsectValley.Core_TerrariumMaker");
+        JsonElement fuel = maker.GetProperty("AdditionalConsumedItems")[0];
+        Assert.Equal("(O)Glassworks.ContentPack_ReinforcedGlass", fuel.GetProperty("ItemId").GetString());
+        Assert.Equal(1, fuel.GetProperty("RequiredCount").GetInt32());
+
+        JsonElement rule = maker.GetProperty("OutputRules")[0];
+        JsonElement trigger = rule.GetProperty("Triggers")[0];
+        Assert.Equal("ItemPlacedInMachine", trigger.GetProperty("Trigger").GetString());
+        Assert.Equal("carnivorousplants_insect", trigger.GetProperty("RequiredTags")[0].GetString());
+        Assert.Equal(1, trigger.GetProperty("RequiredCount").GetInt32());
+        Assert.Equal(1440, rule.GetProperty("MinutesUntilReady").GetInt32());
+
+        JsonElement output = rule.GetProperty("OutputItem")[0];
+        Assert.Equal("InsectValley.Core_TERRARIUM DROP_IN_ID", output.GetProperty("ItemId").GetString());
+        Assert.False(output.TryGetProperty("OutputMethod", out _));
+        Assert.Equal("{0} Terrarium", output.GetProperty("ObjectInternalName").GetString());
+        Assert.True(output.GetProperty("CopyPrice").GetBoolean());
+        Assert.Equal(3, output.GetProperty("PriceModifiers")[0].GetProperty("Amount").GetInt32());
+        Assert.Equal("Multiply", output.GetProperty("PriceModifiers")[0].GetProperty("Modification").GetString());
+        Assert.Equal("DROP_IN", output.GetProperty("PreserveId").GetString());
+        Assert.Equal("%PRESERVED_DISPLAY_NAME %DISPLAY_NAME", output.GetProperty("ObjectDisplayName").GetString());
+
+        using JsonDocument terrariums = ReadDocument("Insect Valley/data/terrariums.json");
+        JsonElement terrarium = terrariums.RootElement.GetProperty("InsectValley.Core_Terrarium");
+        Assert.Equal(-26, terrarium.GetProperty("Category").GetInt32());
+        Assert.True(terrarium.GetProperty("ColorOverlayFromNextIndex").GetBoolean());
+        using JsonDocument recipes = ReadDocument("Insect Valley/data/crafting_recipes.json");
+        Assert.Equal(
+            "Glassworks.ContentPack_Glass 10 Glassworks.ContentPack_ReinforcedGlass 5 335 5 388 40/Home/InsectValley.Core_TerrariumMaker/true/Mining 5/Terrarium Maker",
+            recipes.RootElement.GetProperty("InsectValley.Core_TerrariumMaker").GetString()
+        );
     }
 
     [Fact]

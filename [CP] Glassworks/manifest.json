@@ -14,11 +14,6 @@
       "UniqueID": "mistyspring.ItemExtensions",
       "IsRequired": true,
       "MinimumVersion": "1.15.0"
-    },
-    {
-      "UniqueID": "selph.ExtraMachineConfig",
-      "IsRequired": true,
-      "MinimumVersion": "1.18.0"
     }
   ]
 }

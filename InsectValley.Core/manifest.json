@@ -2,7 +2,7 @@
   "Name": "Insect Valley",
   "Author": "CarnivorousCrops",
   "Version": "1.0.0",
-  "Description": "Adds insects, insect bait, and bug catching. Requires Carnivorous Crops.",
+  "Description": "Adds insects, insect bait, and bug catching. Requires Carnivorous Crops and Glassworks.",
   "UniqueID": "InsectValley.Core",
   "EntryDll": "InsectValley.Core.dll",
   "MinimumApiVersion": "4.0.0",
@@ -10,6 +10,14 @@
     {
       "UniqueID": "CarnivorousCrops.ContentPack",
       "IsRequired": true
+    },
+    {
+      "UniqueID": "Glassworks.ContentPack",
+      "IsRequired": true
+    },
+    {
+      "UniqueID": "CJBok.ItemSpawner",
+      "IsRequired": false
     }
   ]
 }

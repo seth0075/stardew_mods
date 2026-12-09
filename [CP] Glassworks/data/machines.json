@@ -8,7 +8,7 @@
         "{{ModId}}_GlassKiln": {
           "Name": "{{ModId}}_GlassKiln",
           "DisplayName": "Glass Kiln",
-          "Description": "Melts silica and shapes glass.",
+          "Description": "Melts silica, sandstone, or sea glass. Requires 1 Coal per batch.",
           "Price": 0,
           "Texture": "Mods/{{ModId}}/machines",
           "SpriteIndex": 0
@@ -16,595 +16,387 @@
         "{{ModId}}_GlassworkingStation": {
           "Name": "{{ModId}}_GlassworkingStation",
           "DisplayName": "Glassworking Station",
-          "Description": "Crafts beautiful objects from glass.",
+          "Description": "Sculpts decorative objects from feathers, ornamental stones, sea glass, and flowers. Requires 1 Colored Glass.",
           "Price": 0,
           "Texture": "Mods/{{ModId}}/machines",
           "SpriteIndex": 1
+        },
+        "{{ModId}}_GlassInfuser": {
+          "Name": "{{ModId}}_GlassInfuser",
+          "DisplayName": "Glass Infuser",
+          "Description": "Infuses copper ore, quartz, or fire quartz into 1 Glass to make advanced glass.",
+          "Price": 0,
+          "Texture": "Mods/{{ModId}}/machines",
+          "SpriteIndex": 2
+        },
+        "{{ModId}}_GlassblowingStation": {
+          "Name": "{{ModId}}_GlassblowingStation",
+          "DisplayName": "Glassblowing Station",
+          "Description": "Shapes gemstones into fine glass vessels. Requires 1 Colored Glass.",
+          "Price": 0,
+          "Texture": "Mods/{{ModId}}/machines",
+          "SpriteIndex": 3
+        },
+        "{{ModId}}_StainedGlassMaker": {
+          "Name": "{{ModId}}_StainedGlassMaker",
+          "DisplayName": "Stained Glass Maker",
+          "Description": "Assembles 5 matching pieces of glass into a decorative panel.",
+          "Price": 0,
+          "Texture": "Mods/{{ModId}}/machines",
+          "SpriteIndex": 4
+        },
+        "{{ModId}}_OrnamentalGlassForge": {
+          "Name": "{{ModId}}_OrnamentalGlassForge",
+          "DisplayName": "Ornamental Glass Forge",
+          "Description": "Turns ornamental gems into dragons, metal bars into chalices, and prismatic shards into celestial orbs. Requires 1 Iridescent Glass.",
+          "Price": 0,
+          "Texture": "Mods/{{ModId}}/machines",
+          "SpriteIndex": 5
         }
       }
     },
     {
-      "LogName": "Add Glassworks machine recipes",
+      "LogName": "Add native Glassworks machine recipes",
       "Action": "EditData",
       "Target": "Data/Machines",
       "Entries": {
         "(BC){{ModId}}_GlassKiln": {
+          "AdditionalConsumedItems": [
+            { "ItemId": "(O)382", "RequiredCount": 1, "InvalidCountMessage": "Requires 1 Coal." }
+          ],
           "OutputRules": [
             {
               "Id": "{{ModId}}_SilicaToGlass",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Silica",
-                  "RequiredCount": 25
-                }
+                { "Id": "Silica", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_Silica", "RequiredCount": 25 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_Glass",
-                  "MinStack": 2,
-                  "MaxStack": 2,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)382",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "Glass", "ItemId": "(O){{ModId}}_Glass", "MinStack": 2, "MaxStack": 2 }
               ],
               "MinutesUntilReady": 60
             },
             {
               "Id": "{{ModId}}_SandstoneToGlass",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)568",
-                  "RequiredCount": 5
-                }
+                { "Id": "Sandstone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)568", "RequiredCount": 5 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_Glass",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)382",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "Glass", "ItemId": "(O){{ModId}}_Glass", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 90
             },
             {
               "Id": "{{ModId}}_SeaGlassToGlass",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_SeaGlass",
-                  "RequiredCount": 1
-                }
+                { "Id": "SeaGlass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_SeaGlass", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_Glass",
-                  "MinStack": 5,
-                  "MaxStack": 5
-                }
+                { "Id": "Glass", "ItemId": "(O){{ModId}}_Glass", "MinStack": 5, "MaxStack": 5 }
               ],
               "MinutesUntilReady": 30
-            },
+            }
+          ],
+          "ShowNextIndexWhenReady": false
+        },
+        "(BC){{ModId}}_GlassInfuser": {
+          "AdditionalConsumedItems": [
+            { "ItemId": "(O){{ModId}}_Glass", "RequiredCount": 1, "InvalidCountMessage": "Requires 1 Glass." }
+          ],
+          "OutputRules": [
             {
-              "Id": "{{ModId}}_GlassToReinforcedGlass",
+              "Id": "{{ModId}}_CopperToColoredGlass",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 2
-                }
+                { "Id": "CopperOre", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)378", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_ReinforcedGlass",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)80",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
-              ],
-              "MinutesUntilReady": 120
-            },
-            {
-              "Id": "{{ModId}}_GlassToColoredGlass",
-              "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 1
-                }
-              ],
-              "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_ColoredGlass",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)378",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "ColoredGlass", "ItemId": "(O){{ModId}}_ColoredGlass", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 60
             },
             {
-              "Id": "{{ModId}}_GlassToIridescentGlass",
+              "Id": "{{ModId}}_QuartzToReinforcedGlass",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 2
-                }
+                { "Id": "Quartz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)80", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_IridescentGlass",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)82",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "ReinforcedGlass", "ItemId": "(O){{ModId}}_ReinforcedGlass", "MinStack": 1, "MaxStack": 1 }
+              ],
+              "MinutesUntilReady": 120
+            },
+            {
+              "Id": "{{ModId}}_FireQuartzToIridescentGlass",
+              "Triggers": [
+                { "Id": "FireQuartz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)82", "RequiredCount": 1 }
+              ],
+              "OutputItem": [
+                { "Id": "IridescentGlass", "ItemId": "(O){{ModId}}_IridescentGlass", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 240
             }
           ],
           "ShowNextIndexWhenReady": false
         },
-        "(BC){{ModId}}_GlassworkingStation": {
+        "(BC){{ModId}}_GlassblowingStation": {
+          "AdditionalConsumedItems": [
+            { "ItemId": "(O){{ModId}}_ColoredGlass", "RequiredCount": 1, "InvalidCountMessage": "Requires 1 Colored Glass." }
+          ],
           "OutputRules": [
             {
               "Id": "{{ModId}}_AmberBottle",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 2
-                }
+                { "Id": "Topaz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)68", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_AmberBottle",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)68",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "AmberBottle", "ItemId": "(O){{ModId}}_AmberBottle", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 480
             },
             {
               "Id": "{{ModId}}_AzureVase",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 3
-                }
+                { "Id": "Aquamarine", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)62", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_AzureVase",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)62",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "AzureVase", "ItemId": "(O){{ModId}}_AzureVase", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_CrimsonGoblet",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 2
-                }
+                { "Id": "Ruby", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)64", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_CrimsonGoblet",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)64",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "CrimsonGoblet", "ItemId": "(O){{ModId}}_CrimsonGoblet", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_EmeraldBowl",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 3
-                }
+                { "Id": "Emerald", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)60", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_EmeraldBowl",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)60",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "EmeraldBowl", "ItemId": "(O){{ModId}}_EmeraldBowl", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_AmethystDecanter",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 4
-                }
+                { "Id": "Amethyst", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)66", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_AmethystDecanter",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)66",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "AmethystDecanter", "ItemId": "(O){{ModId}}_AmethystDecanter", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_OpalescentVase",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_IridescentGlass",
-                  "RequiredCount": 2
-                }
+                { "Id": "Diamond", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)72", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_OpalescentVase",
-                  "MinStack": 1,
-                  "MaxStack": 1
-                }
+                { "Id": "OpalescentVase", "ItemId": "(O){{ModId}}_OpalescentVase", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 1440
-            },
+            }
+          ],
+          "ShowNextIndexWhenReady": false
+        },
+        "(BC){{ModId}}_GlassworkingStation": {
+          "AdditionalConsumedItems": [
+            { "ItemId": "(O){{ModId}}_ColoredGlass", "RequiredCount": 1, "InvalidCountMessage": "Requires 1 Colored Glass." }
+          ],
+          "OutputRules": [
             {
               "Id": "{{ModId}}_GlassSongbird",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 2
-                }
+                { "Id": "DuckFeather", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)444", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_GlassSongbird",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O){{ModId}}_ColoredGlass",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "GlassSongbird", "ItemId": "(O){{ModId}}_GlassSongbird", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_GlassButterfly",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 3
-                }
+                { "Id": "Tigerseye", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)562", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_GlassButterfly",
-                  "MinStack": 1,
-                  "MaxStack": 1
-                }
+                { "Id": "GlassButterfly", "ItemId": "(O){{ModId}}_GlassButterfly", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_GlassJellyfish",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 2
-                }
+                { "Id": "SeaGlass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_SeaGlass", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_GlassJellyfish",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O){{ModId}}_SeaGlass",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1",
-                    "selph.ExtraMachineConfig.RequirementId.2": "(O){{ModId}}_IridescentGlass",
-                    "selph.ExtraMachineConfig.RequirementCount.2": "1"
-                  }
-                }
+                { "Id": "GlassJellyfish", "ItemId": "(O){{ModId}}_GlassJellyfish", "MinStack": 1, "MaxStack": 1 }
               ],
-              "MinutesUntilReady": 1440
+              "MinutesUntilReady": 480
             },
             {
               "Id": "{{ModId}}_GlassFlower",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 2
-                }
+                { "Id": "FairyRose", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)595", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_GlassFlower",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)595",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "GlassFlower", "ItemId": "(O){{ModId}}_GlassFlower", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 1440
-            },
-            {
-              "Id": "{{ModId}}_GlassDragon",
-              "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_IridescentGlass",
-                  "RequiredCount": 3
-                }
-              ],
-              "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_GlassDragon",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)82",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
-              ],
-              "MinutesUntilReady": 2880
-            },
+            }
+          ],
+          "ShowNextIndexWhenReady": false
+        },
+        "(BC){{ModId}}_StainedGlassMaker": {
+          "OutputRules": [
             {
               "Id": "{{ModId}}_StainedGlassPanel",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 3
-                }
+                { "Id": "Glass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_Glass", "RequiredCount": 5 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_StainedGlassPanel",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)334",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "StainedGlassPanel", "ItemId": "(O){{ModId}}_StainedGlassPanel", "MinStack": 1, "MaxStack": 1 }
+              ],
+              "MinutesUntilReady": 720
+            },
+            {
+              "Id": "{{ModId}}_MoonlightPanel",
+              "Triggers": [
+                { "Id": "SeaGlass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_SeaGlass", "RequiredCount": 5 }
+              ],
+              "OutputItem": [
+                { "Id": "MoonlightPanel", "ItemId": "(O){{ModId}}_MoonlightPanel", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 720
             },
             {
               "Id": "{{ModId}}_SunflowerPanel",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 3
-                }
+                { "Id": "ColoredGlass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_ColoredGlass", "RequiredCount": 5 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_SunflowerPanel",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)334",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1",
-                    "selph.ExtraMachineConfig.RequirementId.2": "(O)421",
-                    "selph.ExtraMachineConfig.RequirementCount.2": "1"
-                  }
-                }
+                { "Id": "SunflowerPanel", "ItemId": "(O){{ModId}}_SunflowerPanel", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 1440
             },
             {
               "Id": "{{ModId}}_RosePanel",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 3
-                }
+                { "Id": "ReinforcedGlass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_ReinforcedGlass", "RequiredCount": 5 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_RosePanel",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)334",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1",
-                    "selph.ExtraMachineConfig.RequirementId.2": "(O)595",
-                    "selph.ExtraMachineConfig.RequirementCount.2": "1"
-                  }
-                }
-              ],
-              "MinutesUntilReady": 1440
-            },
-            {
-              "Id": "{{ModId}}_MoonlightPanel",
-              "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_IridescentGlass",
-                  "RequiredCount": 2
-                }
-              ],
-              "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_MoonlightPanel",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)335",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1",
-                    "selph.ExtraMachineConfig.RequirementId.2": "(O)571",
-                    "selph.ExtraMachineConfig.RequirementCount.2": "1"
-                  }
-                }
-              ],
-              "MinutesUntilReady": 2160
-            },
-            {
-              "Id": "{{ModId}}_ButterflyPanel",
-              "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 4
-                }
-              ],
-              "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_ButterflyPanel",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)336",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
-                }
+                { "Id": "RosePanel", "ItemId": "(O){{ModId}}_RosePanel", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 1440
             },
             {
               "Id": "{{ModId}}_CathedralPanel",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_ColoredGlass",
-                  "RequiredCount": 6
-                }
+                { "Id": "IridescentGlass", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O){{ModId}}_IridescentGlass", "RequiredCount": 5 }
+              ],
+              "OutputItem": [
+                { "Id": "CathedralPanel", "ItemId": "(O){{ModId}}_CathedralPanel", "MinStack": 1, "MaxStack": 1 }
+              ],
+              "MinutesUntilReady": 2880
+            }
+          ],
+          "ShowNextIndexWhenReady": false
+        },
+        "(BC){{ModId}}_OrnamentalGlassForge": {
+          "AdditionalConsumedItems": [
+            { "ItemId": "(O){{ModId}}_IridescentGlass", "RequiredCount": 1, "InvalidCountMessage": "Requires 1 Iridescent Glass." }
+          ],
+          "OutputRules": [
+            {
+              "Id": "{{ModId}}_GlassDragon",
+              "Triggers": [
+                { "Id": "Emerald", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)60", "RequiredCount": 1 },
+                { "Id": "Aquamarine", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)62", "RequiredCount": 1 },
+                { "Id": "Ruby", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)64", "RequiredCount": 1 },
+                { "Id": "Amethyst", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)66", "RequiredCount": 1 },
+                { "Id": "Topaz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)68", "RequiredCount": 1 },
+                { "Id": "Jade", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)70", "RequiredCount": 1 },
+                { "Id": "Diamond", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)72", "RequiredCount": 1 },
+                { "Id": "Quartz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)80", "RequiredCount": 1 },
+                { "Id": "FireQuartz", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)82", "RequiredCount": 1 },
+                { "Id": "FrozenTear", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)84", "RequiredCount": 1 },
+                { "Id": "EarthCrystal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)86", "RequiredCount": 1 },
+                { "Id": "Alamite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)538", "RequiredCount": 1 },
+                { "Id": "Bixite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)539", "RequiredCount": 1 },
+                { "Id": "Baryte", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)540", "RequiredCount": 1 },
+                { "Id": "Aerinite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)541", "RequiredCount": 1 },
+                { "Id": "Calcite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)542", "RequiredCount": 1 },
+                { "Id": "Dolomite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)543", "RequiredCount": 1 },
+                { "Id": "Esperite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)544", "RequiredCount": 1 },
+                { "Id": "Fluorapatite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)545", "RequiredCount": 1 },
+                { "Id": "Geminite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)546", "RequiredCount": 1 },
+                { "Id": "Helvite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)547", "RequiredCount": 1 },
+                { "Id": "Jamborite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)548", "RequiredCount": 1 },
+                { "Id": "Jagoite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)549", "RequiredCount": 1 },
+                { "Id": "Kyanite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)550", "RequiredCount": 1 },
+                { "Id": "Malachite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)552", "RequiredCount": 1 },
+                { "Id": "Neptunite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)553", "RequiredCount": 1 },
+                { "Id": "LemonStone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)554", "RequiredCount": 1 },
+                { "Id": "Nekoite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)555", "RequiredCount": 1 },
+                { "Id": "Pyrite", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)559", "RequiredCount": 1 },
+                { "Id": "OceanStone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)560", "RequiredCount": 1 },
+                { "Id": "GhostCrystal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)561", "RequiredCount": 1 },
+                { "Id": "Tigerseye", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)562", "RequiredCount": 1 },
+                { "Id": "Jasper", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)563", "RequiredCount": 1 },
+                { "Id": "Opal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)564", "RequiredCount": 1 },
+                { "Id": "FireOpal", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)565", "RequiredCount": 1 },
+                { "Id": "Celestine", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)566", "RequiredCount": 1 },
+                { "Id": "Obsidian", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)575", "RequiredCount": 1 },
+                { "Id": "FairyStone", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)577", "RequiredCount": 1 },
+                { "Id": "StarShards", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)578", "RequiredCount": 1 },
+                { "Id": "Pearl", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)797", "RequiredCount": 1 }
               ],
               "OutputItem": [
                 {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_CathedralPanel",
+                  "Id": "GlassDragon",
+                  "ItemId": "(O){{ModId}}_GlassDragon",
                   "MinStack": 1,
                   "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)336",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "2",
-                    "selph.ExtraMachineConfig.RequirementId.2": "(O)72",
-                    "selph.ExtraMachineConfig.RequirementCount.2": "1"
-                  }
+                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME %DISPLAY_NAME",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    { "Id": "GemValue", "Modification": "Multiply", "Amount": 3 },
+                    { "Id": "GlassValue", "Modification": "Add", "Amount": 350 }
+                  ]
                 }
               ],
-              "MinutesUntilReady": 2880
+              "MinutesUntilReady": 1440
             },
             {
               "Id": "{{ModId}}_GildedChalice",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_Glass",
-                  "RequiredCount": 3
-                }
+                { "Id": "CopperBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)334", "RequiredCount": 1 },
+                { "Id": "IronBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)335", "RequiredCount": 1 },
+                { "Id": "GoldBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)336", "RequiredCount": 1 },
+                { "Id": "IridiumBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)337", "RequiredCount": 1 },
+                { "Id": "RadioactiveBar", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)910", "RequiredCount": 1 }
               ],
               "OutputItem": [
                 {
-                  "Id": "Output",
+                  "Id": "GildedChalice",
                   "ItemId": "(O){{ModId}}_GildedChalice",
                   "MinStack": 1,
                   "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)336",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1"
-                  }
+                  "ObjectInternalName": "{0} Gilded Chalice",
+                  "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME %DISPLAY_NAME",
+                  "PreserveId": "DROP_IN",
+                  "CopyPrice": true,
+                  "PriceModifiers": [
+                    { "Id": "BarValue", "Modification": "Multiply", "Amount": 3 },
+                    { "Id": "GlassValue", "Modification": "Add", "Amount": 350 }
+                  ]
                 }
               ],
               "MinutesUntilReady": 1440
@@ -612,26 +404,10 @@
             {
               "Id": "{{ModId}}_CelestialOrb",
               "Triggers": [
-                {
-                  "Id": "Input",
-                  "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O){{ModId}}_IridescentGlass",
-                  "RequiredCount": 3
-                }
+                { "Id": "PrismaticShard", "Trigger": "ItemPlacedInMachine", "RequiredItemId": "(O)74", "RequiredCount": 1 }
               ],
               "OutputItem": [
-                {
-                  "Id": "Output",
-                  "ItemId": "(O){{ModId}}_CelestialOrb",
-                  "MinStack": 1,
-                  "MaxStack": 1,
-                  "CustomData": {
-                    "selph.ExtraMachineConfig.RequirementId.1": "(O)337",
-                    "selph.ExtraMachineConfig.RequirementCount.1": "1",
-                    "selph.ExtraMachineConfig.RequirementId.2": "(O)578",
-                    "selph.ExtraMachineConfig.RequirementCount.2": "1"
-                  }
-                }
+                { "Id": "CelestialOrb", "ItemId": "(O){{ModId}}_CelestialOrb", "MinStack": 1, "MaxStack": 1 }
               ],
               "MinutesUntilReady": 4320
             }

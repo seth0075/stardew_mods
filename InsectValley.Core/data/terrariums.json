@@ -1,0 +1,14 @@
+{
+  "InsectValley.Core_Terrarium": {
+    "Name": "InsectValley.Core_Terrarium",
+    "DisplayName": "Terrarium",
+    "Description": "An insect displayed in a glass terrarium.",
+    "Type": "Basic",
+    "Category": -26,
+    "Price": 0,
+    "Edibility": -300,
+    "Texture": "Mods/InsectValley.Core/terrarium",
+    "SpriteIndex": 0,
+    "ColorOverlayFromNextIndex": true
+  }
+}

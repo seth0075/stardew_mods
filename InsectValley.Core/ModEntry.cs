@@ -1,5 +1,6 @@
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.Internal;
 
 namespace CarnivorousPlants.Core;
 
@@ -7,6 +8,10 @@ public class ModEntry : Mod
 {
     public override void Entry(IModHelper helper)
     {
+        ItemQueryResolver.Register(TerrariumMaker.QueryId, TerrariumMaker.ResolveOutput);
+        helper.Events.GameLoop.GameLaunched += (_, _) =>
+            TerrariumBrowserCompatibility.Apply(this.ModManifest.UniqueID, helper.ModRegistry, this.Monitor);
+
         var content = new InsectValleyContent(helper);
         helper.Events.Content.AssetRequested += content.OnAssetRequested;
 
@@ -19,6 +24,12 @@ public class ModEntry : Mod
         helper.Events.GameLoop.SaveLoaded += (_, _) =>
         {
             InsectDataCache.CacheInsectsForSave(Game1.currentLocation, Game1.currentSeason, this.Monitor);
+            const string recipe = "InsectValley.Core_TerrariumMaker";
+            if (Game1.player.miningLevel.Value >= 5 && !Game1.player.craftingRecipes.ContainsKey(recipe))
+            {
+                Game1.player.craftingRecipes.Add(recipe, 0);
+                this.Monitor.Log("Unlocked the Terrarium Maker recipe for this player.", LogLevel.Info);
+            }
             BugNetHud.Reset();
         };
         helper.Events.GameLoop.DayStarted += (_, _) =>

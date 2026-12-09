@@ -6,7 +6,51 @@
       "Target": "Data/CraftingRecipes",
       "Entries": {
         "{{ModId}}_GlassKiln": "390 40 330 10 334 5 382 5/Home/{{ModId}}_GlassKiln/true/Mining 3/Glass Kiln",
-        "{{ModId}}_GlassworkingStation": "388 40 335 5 {{ModId}}_Glass 10 334 2/Home/{{ModId}}_GlassworkingStation/true/Mining 5/Glassworking Station"
+        "{{ModId}}_GlassworkingStation": "388 40 335 5 {{ModId}}_Glass 10 334 2/Home/{{ModId}}_GlassworkingStation/true/Mining 5/Glassworking Station",
+        "{{ModId}}_GlassInfuser": "390 40 334 5 {{ModId}}_Glass 10 80 1/Home/{{ModId}}_GlassInfuser/true/Mining 4/Glass Infuser",
+        "{{ModId}}_GlassblowingStation": "388 40 334 5 {{ModId}}_Glass 10 {{ModId}}_ColoredGlass 5/Home/{{ModId}}_GlassblowingStation/true/Mining 5/Glassblowing Station",
+        "{{ModId}}_StainedGlassMaker": "388 40 335 5 {{ModId}}_Glass 10 {{ModId}}_SeaGlass 5/Home/{{ModId}}_StainedGlassMaker/true/Mining 5/Stained Glass Maker",
+        "{{ModId}}_OrnamentalGlassForge": "390 60 336 5 337 5 {{ModId}}_IridescentGlass 5/Home/{{ModId}}_OrnamentalGlassForge/true/Mining 8/Ornamental Glass Forge"
+      }
+    },
+    {
+      "LogName": "Sell new machine recipes for existing saves",
+      "Action": "EditData",
+      "Target": "Data/Shops",
+      "TargetField": [ "Carpenter", "Items" ],
+      "Entries": {
+        "{{ModId}}_GlassInfuserRecipe": {
+          "Id": "{{ModId}}_GlassInfuserRecipe",
+          "ItemId": "(BC){{ModId}}_GlassInfuser",
+          "IsRecipe": true,
+          "Price": 1000,
+          "AvailableStock": 1,
+          "Condition": "!PLAYER_HAS_CRAFTING_RECIPE Current {{ModId}}_GlassInfuser"
+        },
+        "{{ModId}}_GlassblowingStationRecipe": {
+          "Id": "{{ModId}}_GlassblowingStationRecipe",
+          "ItemId": "(BC){{ModId}}_GlassblowingStation",
+          "IsRecipe": true,
+          "Price": 1500,
+          "AvailableStock": 1,
+          "Condition": "!PLAYER_HAS_CRAFTING_RECIPE Current {{ModId}}_GlassblowingStation"
+        },
+        "{{ModId}}_StainedGlassMakerRecipe": {
+          "Id": "{{ModId}}_StainedGlassMakerRecipe",
+          "ItemId": "(BC){{ModId}}_StainedGlassMaker",
+          "IsRecipe": true,
+          "Price": 1500,
+          "AvailableStock": 1,
+          "Condition": "!PLAYER_HAS_CRAFTING_RECIPE Current {{ModId}}_StainedGlassMaker"
+        },
+        "{{ModId}}_OrnamentalGlassForgeRecipe": {
+          "Id": "{{ModId}}_OrnamentalGlassForgeRecipe",
+          "ItemId": "(BC){{ModId}}_OrnamentalGlassForge",
+          "IsRecipe": true,
+          "Price": 5000,
+          "AvailableStock": 1,
+          "Condition": "!PLAYER_HAS_CRAFTING_RECIPE Current {{ModId}}_OrnamentalGlassForge"
+        }
       }
     }
   ]

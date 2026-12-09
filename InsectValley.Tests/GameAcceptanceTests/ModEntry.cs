@@ -1,8 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.GameData.Machines;
+using StardewValley.Inventories;
+using StardewValley.Internal;
+using StardewValley.Objects;
 using StardewValley.Tools;
 using SObject = StardewValley.Object;
 
@@ -35,11 +40,145 @@ public sealed class ModEntry : Mod
         RunTest("artisan machines have the configured outputs", CheckArtisanMachineOutputs, ref passed, ref failed);
         RunTest("bug nets accept bait and reject insects as bait", CheckBugNetAttachmentRules, ref passed, ref failed);
         RunTest("all legendary insects load with legendary metadata", CheckLegendaryInsects, ref passed, ref failed);
+        RunTest("terrarium maker produces distinct insect products", CheckTerrariumMaker, ref passed, ref failed);
+        if (Helper.ModRegistry.IsLoaded("CJBok.ItemSpawner"))
+            RunTest("CJB lists independently spawnable insect terrariums", CheckCjbTerrariumVariants, ref passed, ref failed);
+        else
+            Monitor.Log("SKIP CJB terrarium variants: CJB Item Spawner isn't installed.", LogLevel.Info);
+        if (Helper.ModRegistry.IsLoaded("DazUki.UIInfoSuite2Alt"))
+            RunTest("UI Info Suite previews insect terrarium products", CheckTerrariumTooltips, ref passed, ref failed);
+        else
+            Monitor.Log("SKIP terrarium tooltips: UI Info Suite 2 Alternative isn't installed.", LogLevel.Info);
 
         Monitor.Log(
             $"Acceptance suite complete: {passed} passed, {failed} failed.",
             failed == 0 ? LogLevel.Info : LogLevel.Error
         );
+    }
+
+    private static void CheckTerrariumMaker()
+    {
+        SObject machine = CreateObject("(BC)" + InsectItemPrefix + "TerrariumMaker");
+        var data = machine.GetMachineData()
+            ?? throw new InvalidOperationException("Terrarium Maker has no machine data.");
+        Require(data.AdditionalConsumedItems.Count == 1
+            && data.AdditionalConsumedItems[0].ItemId == "(O)Glassworks.ContentPack_ReinforcedGlass"
+            && data.AdditionalConsumedItems[0].RequiredCount == 1, "Terrarium Maker has incorrect glass requirements.");
+        var rule = data.OutputRules.Single();
+        Require(rule.MinutesUntilReady == 1440, "Terrarium Maker has the wrong processing time.");
+        var previewOutputs = ItemQueryResolver.TryResolve(
+            rule.OutputItem.Single(), new ItemQueryContext(), ItemQuerySearchMode.All,
+            formatItemId: id => id.Replace("DROP_IN_ID", "0")
+        );
+        Require(rule.OutputItem.Single().OutputMethod == null,
+            "UI Info Suite cannot preview outputs that use an OutputMethod.");
+        Require(previewOutputs.Count == 1
+            && previewOutputs[0].Item?.QualifiedItemId == ObjectPrefix + InsectItemPrefix + "Terrarium",
+            "Recipe viewers cannot resolve the Terrarium Maker output from its item data.");
+
+        SObject monarch = CreateObject(ObjectPrefix + InsectItemPrefix + "InsectMonarchButterfly");
+        SObject tiger = CreateObject(ObjectPrefix + InsectItemPrefix + "InsectSwallowtailButterfly");
+        var inventory = new Inventory { monarch };
+        Require(!MachineDataUtility.HasAdditionalRequirements(inventory, data.AdditionalConsumedItems, out _),
+            "Terrarium Maker accepted an inventory without reinforced glass.");
+        inventory.Add(CreateObject("(O)Glassworks.ContentPack_ReinforcedGlass"));
+        Require(MachineDataUtility.HasAdditionalRequirements(inventory, data.AdditionalConsumedItems, out _),
+            "Terrarium Maker rejected reinforced glass.");
+        bool Matches(Item item) => MachineDataUtility.TryGetMachineOutputRule(
+            machine, data, MachineOutputTrigger.ItemPlacedInMachine, item, Game1.player,
+            Game1.currentLocation, out _, out _, out _, out _
+        );
+        Require(Matches(monarch), "Terrarium Maker rejected an insect.");
+        Require(!Matches(CreateObject("(O)390")), "Terrarium Maker accepted a non-insect.");
+        ColoredObject CreateTerrarium(SObject insect)
+        {
+            Item output = MachineDataUtility.GetOutputItem(machine, rule.OutputItem.Single(), insect, Game1.player, true, out _);
+            if (output is not ColoredObject terrarium)
+                throw new InvalidOperationException("Terrarium Maker did not produce a colored terrarium.");
+            Require(terrarium.GetPreservedItemId() == insect.ItemId, "Terrarium lost its insect identity.");
+            Require(terrarium.DisplayName == insect.DisplayName + " Terrarium", "Terrarium has the wrong name.");
+            Require(terrarium.Price == insect.Price * 3, "Terrarium has the wrong base price.");
+            Require(terrarium.Category == -26, "Terrarium is not an artisan good.");
+            return terrarium;
+        }
+
+        ColoredObject first = CreateTerrarium(monarch);
+        ColoredObject second = CreateTerrarium(tiger);
+        Require(first.color.Value != second.color.Value, "Different insects produced the same terrarium tint.");
+        Require(!first.canStackWith(second), "Different insect terrariums can stack together.");
+        Require(first.canStackWith(CreateTerrarium(monarch)), "Matching insect terrariums cannot stack.");
+        Require(first.getOne().DisplayName == first.DisplayName, "A copied terrarium lost its insect name.");
+
+        var errors = new List<string>();
+        var invalidOutputs = ItemQueryResolver.TryResolve(
+            "InsectValley.Core_TERRARIUM Missing.TerrariumIngredient", new ItemQueryContext(),
+            logError: (_, message) => errors.Add(message)
+        );
+        Require(invalidOutputs.Length == 0 && errors.Count > 0, "Invalid terrarium queries weren't explicitly rejected.");
+    }
+
+    private static void CheckCjbTerrariumVariants()
+    {
+        Assembly assembly = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "CJBItemSpawner");
+        Type type = assembly.GetType("CJBItemSpawner.Framework.ItemData.ItemRepository", throwOnError: true)!;
+        object repository = Activator.CreateInstance(type)!;
+        MethodInfo getVariants = type.GetMethod("GetFlavoredObjectVariants", BindingFlags.Instance | BindingFlags.NonPublic)!;
+
+        IEnumerable<object> GetVariants(SObject input) =>
+            ((System.Collections.IEnumerable)getVariants.Invoke(repository, new object[]
+            {
+                ItemRegistry.GetObjectTypeDefinition(), input, ItemRegistry.GetObjectTypeDefinition()
+            })!).Cast<object>().Where(entry => entry != null);
+
+        int checkedInsects = 0;
+        foreach (var pair in Game1.objectData.Where(p => p.Value.ContextTags?.Contains("carnivorousplants_insect") == true))
+        {
+            SObject insect = CreateObject(ObjectPrefix + pair.Key);
+            Item[] terrariums = GetVariants(insect)
+                .Select(entry =>
+                {
+                    var create = (Func<Item>)entry.GetType().GetProperty("CreateItem")!.GetValue(entry)!;
+                    Item first = create();
+                    Item second = create();
+                    Require(!ReferenceEquals(first, second), "CJB returned a shared mutable terrarium instance.");
+                    return first;
+                })
+                .Where(item => item.QualifiedItemId == ObjectPrefix + InsectItemPrefix + "Terrarium")
+                .ToArray();
+            Require(terrariums.Length == 1, $"CJB didn't list exactly one terrarium for {insect.DisplayName}.");
+            Require(terrariums[0] is ColoredObject output
+                && output.GetPreservedItemId() == insect.ItemId
+                && output.DisplayName == insect.DisplayName + " Terrarium"
+                && output.Price == insect.Price * 3, $"CJB created an incorrect terrarium for {insect.DisplayName}.");
+            checkedInsects++;
+        }
+        Require(checkedInsects == 268, $"Expected to check 268 CJB insect variants, checked {checkedInsects}.");
+
+        var appleProducts = GetVariants(CreateObject("(O)613"))
+            .Select(entry => (Item)entry.GetType().GetProperty("Item")!.GetValue(entry)!)
+            .Select(item => item.QualifiedItemId).ToArray();
+        Require(appleProducts.Contains("(O)348") && appleProducts.Contains("(O)344"),
+            "CJB lost the original wine or jelly variants for fruit.");
+    }
+
+    private static void CheckTerrariumTooltips()
+    {
+        Assembly assembly = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "UIInfoSuite2Alt");
+        Type type = assembly.GetType("UIInfoSuite2Alt.Infrastructure.Helpers.ArtisanPriceHelper", throwOnError: true)!;
+        MethodInfo getEntries = type.GetMethod("GetEntries")!;
+        foreach (string insectId in new[] { "InsectMonarchButterfly", "InsectSwallowtailButterfly" })
+        {
+            SObject insect = CreateObject(ObjectPrefix + InsectItemPrefix + insectId);
+            var entries = (System.Collections.IEnumerable)getEntries.Invoke(null, new object[] { insect, false })!;
+            object? terrariumEntry = entries.Cast<object>().SingleOrDefault(entry =>
+                (string)entry.GetType().GetField("MachineQualifiedId")!.GetValue(entry)! == "(BC)" + InsectItemPrefix + "TerrariumMaker");
+            Require(terrariumEntry != null, $"UI Info Suite didn't preview a terrarium for {insect.DisplayName}.");
+            Item output = (Item)terrariumEntry!.GetType().GetField("OutputItem")!.GetValue(terrariumEntry)!;
+            Require(output is ColoredObject terrarium
+                && terrarium.GetPreservedItemId() == insect.ItemId
+                && terrarium.DisplayName == insect.DisplayName + " Terrarium"
+                && terrarium.Price == insect.Price * 3, "The terrarium tooltip preview has incorrect product data.");
+        }
     }
 
     private void RunTest(string name, Action test, ref int passed, ref int failed)

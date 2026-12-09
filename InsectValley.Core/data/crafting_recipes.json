@@ -5,5 +5,6 @@
   "InsectValley.Core_AromaticBait": "CarnivorousCrops.ContentPack_TrumpetEssence 1 340 2/Home/InsectValley.Core_AromaticBait 5/false/default/Aromatic Bait",
   "InsectValley.Core_AdhesiveBait": "CarnivorousCrops.ContentPack_ButterwortMucilage 1 766 2/Home/InsectValley.Core_AdhesiveBait 5/false/default/Adhesive Bait",
   "InsectValley.Core_VenomBait": "CarnivorousCrops.ContentPack_CobraSecretion 1 684 5/Home/InsectValley.Core_VenomBait 10/false/default/Venom Bait",
-  "InsectValley.Core_CelestialBait": "CarnivorousCrops.ContentPack_AstralEssence 1 InsectValley.Core_ProteinBait 1 InsectValley.Core_SweetBait 1 InsectValley.Core_StickyBait 1 InsectValley.Core_AromaticBait 1 InsectValley.Core_AdhesiveBait 1 InsectValley.Core_VenomBait 1/Home/InsectValley.Core_CelestialBait 1/false/default/Celestial Bait"
+  "InsectValley.Core_CelestialBait": "CarnivorousCrops.ContentPack_AstralEssence 1 InsectValley.Core_ProteinBait 1 InsectValley.Core_SweetBait 1 InsectValley.Core_StickyBait 1 InsectValley.Core_AromaticBait 1 InsectValley.Core_AdhesiveBait 1 InsectValley.Core_VenomBait 1/Home/InsectValley.Core_CelestialBait 1/false/default/Celestial Bait",
+  "InsectValley.Core_TerrariumMaker": "Glassworks.ContentPack_Glass 10 Glassworks.ContentPack_ReinforcedGlass 5 335 5 388 40/Home/InsectValley.Core_TerrariumMaker/true/Mining 5/Terrarium Maker"
 }
