@@ -23,6 +23,11 @@
     },
     {
       "Action": "Load",
+      "Target": "Mods/{{ModId}}/stained_glass",
+      "FromFile": "assets/stained_glass.png"
+    },
+    {
+      "Action": "Load",
       "Target": "Mods/{{ModId}}/sea_glass",
       "FromFile": "assets/sea_glass.png"
     },

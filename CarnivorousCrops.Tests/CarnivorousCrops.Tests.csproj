@@ -26,6 +26,7 @@
     <None Include="..\[CP] Glassworks\data\*.json" Link="Content\Glassworks\data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\[CP] Glassworks\assets\machines.png" Link="Content\Glassworks\assets\machines.png" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\[CP] Glassworks\assets\objects.png" Link="Content\Glassworks\assets\objects.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\[CP] Glassworks\assets\stained_glass.png" Link="Content\Glassworks\assets\stained_glass.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

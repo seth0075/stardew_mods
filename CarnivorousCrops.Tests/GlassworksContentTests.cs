@@ -23,7 +23,7 @@ public sealed class GlassworksContentTests
             ["GlassInfuser"] = ObjectPrefix + "Glass",
             ["GlassblowingStation"] = ObjectPrefix + "ColoredGlass",
             ["GlassworkingStation"] = ObjectPrefix + "ColoredGlass",
-            ["StainedGlassMaker"] = null,
+            ["StainedGlassMaker"] = ObjectPrefix + "ColoredGlass",
             ["OrnamentalGlassForge"] = ObjectPrefix + "IridescentGlass"
         };
         Assert.Equal(fuels.Count, machines.Count);
@@ -49,7 +49,7 @@ public sealed class GlassworksContentTests
                     Assert.Equal("ItemPlacedInMachine", trigger.GetProperty("Trigger").GetString());
                     Assert.NotEqual(fuelId, input);
                     if (name != "GlassKiln")
-                        Assert.Equal(name == "StainedGlassMaker" ? 5 : 1, trigger.GetProperty("RequiredCount").GetInt32());
+                        Assert.Equal(1, trigger.GetProperty("RequiredCount").GetInt32());
                 }
                 JsonElement output = Assert.Single(rule.GetProperty("OutputItem").EnumerateArray());
                 Assert.False(output.TryGetProperty("OutputMethod", out _));
@@ -152,6 +152,69 @@ public sealed class GlassworksContentTests
     }
 
     [Fact]
+    public void StainedGlassUsesDragonGemsWithFasterLowerPricedOutput()
+    {
+        var machines = ReadEntries("machines.json", "Data/Machines");
+        JsonElement maker = machines["(BC)" + Prefix + "StainedGlassMaker"];
+        JsonElement rule = Assert.Single(maker.GetProperty("OutputRules").EnumerateArray());
+        JsonElement forge = machines["(BC)" + Prefix + "OrnamentalGlassForge"];
+        JsonElement dragon = Assert.Single(ProductRules(forge.GetProperty("OutputRules").EnumerateArray(), "GlassDragon"));
+        Assert.Equal(Inputs(dragon).OrderBy(id => id), Inputs(rule).OrderBy(id => id));
+        Assert.Equal(40, Inputs(rule).Length);
+        Assert.Equal(480, rule.GetProperty("MinutesUntilReady").GetInt32());
+        JsonElement output = Assert.Single(rule.GetProperty("OutputItem").EnumerateArray());
+        Assert.Equal(ObjectPrefix + "StainedGlass", output.GetProperty("ItemId").GetString());
+        Assert.Equal("{0} Stained Glass", output.GetProperty("ObjectInternalName").GetString());
+        Assert.Equal("%PRESERVED_DISPLAY_NAME %DISPLAY_NAME", output.GetProperty("ObjectDisplayName").GetString());
+        Assert.Equal("DROP_IN", output.GetProperty("PreserveId").GetString());
+        Assert.True(output.GetProperty("CopyPrice").GetBoolean());
+        JsonElement modifiers = output.GetProperty("PriceModifiers");
+        Assert.Equal("Multiply", modifiers[0].GetProperty("Modification").GetString());
+        Assert.Equal(2, modifiers[0].GetProperty("Amount").GetInt32());
+        Assert.Equal("Add", modifiers[1].GetProperty("Modification").GetString());
+        Assert.Equal(100, modifiers[1].GetProperty("Amount").GetInt32());
+        Assert.False(output.TryGetProperty("CopyQuality", out _));
+        Assert.False(output.TryGetProperty("OutputMethod", out _));
+    }
+
+    [Fact]
+    public void StainedGlassVariantsHaveOneShippingEntryAndSpritePerIngredient()
+    {
+        var items = ReadEntries("items.json", "Data/Objects");
+        foreach (string oldItem in new[] { "StainedGlassPanel", "SunflowerPanel", "RosePanel",
+                     "MoonlightPanel", "ButterflyPanel", "CathedralPanel" })
+            Assert.DoesNotContain(Prefix + oldItem, items.Keys);
+        JsonElement item = items[Prefix + "StainedGlass"];
+        Assert.Equal("Basic", item.GetProperty("Type").GetString());
+        Assert.Equal(-26, item.GetProperty("Category").GetInt32());
+        Assert.False(item.TryGetProperty("ExcludeFromShippingCollection", out var excluded) && excluded.GetBoolean());
+        Assert.DoesNotContain(items.Keys, key => key.StartsWith(Prefix + "StainedGlass_", StringComparison.Ordinal));
+        Assert.Equal("Mods/{{ModId}}/stained_glass", item.GetProperty("Texture").GetString());
+        var atlas = ReadEntries("ornament_sprites.json", "mushymato.DISCO/Data/{{ModId}}")["StainedGlass"];
+        Assert.Equal(Prefix + "StainedGlass", atlas.GetProperty("LocalItemId").GetString());
+        Assert.Equal("Mods/{{ModId}}/stained_glass", Assert.Single(atlas.GetProperty("SourceTextures").EnumerateArray()).GetString());
+        Assert.Equal(1, atlas.GetProperty("SourceSpritePerIndex").GetInt32());
+        var machine = ReadEntries("machines.json", "Data/Machines")["(BC)" + Prefix + "StainedGlassMaker"];
+        var inputIds = Inputs(Assert.Single(machine.GetProperty("OutputRules").EnumerateArray()))
+            .Select(id => id.Substring(3)).OrderBy(id => id);
+        var mappings = atlas.GetProperty("Rules").EnumerateArray().ToArray();
+        Assert.Equal(inputIds, mappings.Select(mapping => mapping.GetProperty("Id").GetString()!).OrderBy(id => id));
+        foreach (JsonElement mapping in mappings)
+            Assert.Equal("id_o_" + mapping.GetProperty("Id").GetString(), Assert.Single(mapping.GetProperty("Preserve")
+                .GetProperty("RequiredContextTags").EnumerateArray()).GetString());
+        Assert.Equal(Enumerable.Range(0, 40), mappings.Select(mapping =>
+            Assert.Single(mapping.GetProperty("SpriteIndexList").EnumerateArray()).GetInt32()).OrderBy(index => index));
+        byte[] png = File.ReadAllBytes(ContentPath("assets", "stained_glass.png"));
+        Assert.Equal(128, BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16, 4)));
+        Assert.Equal(80, BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20, 4)));
+        using JsonDocument content = JsonDocument.Parse(File.ReadAllText(ContentPath("content.json")));
+        Assert.Contains(content.RootElement.GetProperty("Changes").EnumerateArray(),
+            change => change.GetProperty("Action").GetString() == "Load"
+                && change.GetProperty("Target").GetString() == "Mods/{{ModId}}/stained_glass"
+                && change.GetProperty("FromFile").GetString() == "assets/stained_glass.png");
+    }
+
+    [Fact]
     public void FixedProductsMatchTheNewIngredientsAndPrices()
     {
         var expected = new Dictionary<string, (string Machine, string Input, int Price)>
@@ -166,11 +229,6 @@ public sealed class GlassworksContentTests
             ["GlassButterfly"] = ("GlassworkingStation", "(O)562", 650),
             ["GlassJellyfish"] = ("GlassworkingStation", ObjectPrefix + "SeaGlass", 180),
             ["GlassFlower"] = ("GlassworkingStation", "(O)595", 680),
-            ["StainedGlassPanel"] = ("StainedGlassMaker", ObjectPrefix + "Glass", 375),
-            ["MoonlightPanel"] = ("StainedGlassMaker", ObjectPrefix + "SeaGlass", 300),
-            ["SunflowerPanel"] = ("StainedGlassMaker", ObjectPrefix + "ColoredGlass", 750),
-            ["RosePanel"] = ("StainedGlassMaker", ObjectPrefix + "ReinforcedGlass", 1125),
-            ["CathedralPanel"] = ("StainedGlassMaker", ObjectPrefix + "IridescentGlass", 2625),
             ["CelestialOrb"] = ("OrnamentalGlassForge", "(O)74", 6350)
         };
         var machines = ReadEntries("machines.json", "Data/Machines");
@@ -182,9 +240,6 @@ public sealed class GlassworksContentTests
             Assert.Equal(new[] { expectedRecipe.Input }, Inputs(rule));
             Assert.Equal(expectedRecipe.Price, items[Prefix + product].GetProperty("Price").GetInt32());
         }
-        Assert.DoesNotContain(machines.Values.SelectMany(m => m.GetProperty("OutputRules").EnumerateArray()),
-            rule => rule.GetProperty("OutputItem")[0].GetProperty("ItemId").GetString() == ObjectPrefix + "ButterflyPanel");
-        Assert.Contains(Prefix + "ButterflyPanel", items.Keys);
     }
 
     [Fact]
