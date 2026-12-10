@@ -45,6 +45,10 @@
     },
     {
       "Action": "Include",
+      "FromFile": "data/ornament_sprites.json"
+    },
+    {
+      "Action": "Include",
       "FromFile": "data/crafting_recipes.json"
     },
     {

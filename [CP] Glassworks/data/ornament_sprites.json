@@ -1,0 +1,530 @@
+{
+    "Changes":  [
+                    {
+                        "LogName":  "Choose ornament sprites by preserved ingredient",
+                        "Action":  "EditData",
+                        "Target":  "mushymato.DISCO/Data/{{ModId}}",
+                        "Entries":  {
+                                        "GlassDragon":  {
+                                                            "TypeIdentifier":  "(O)",
+                                                            "LocalItemId":  "{{ModId}}_GlassDragon",
+                                                            "ConfigName":  "Glass Dragon",
+                                                            "SourceTextures":  [
+                                                                                   "Mods/{{ModId}}/objects"
+                                                                               ],
+                                                            "SourceSpritePerIndex":  1,
+                                                            "SubIconScale":  0,
+                                                            "Rules":  [
+                                                                          {
+                                                                              "Id":  "60",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_60"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      24
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "62",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_62"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      25
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "64",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_64"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      26
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "66",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_66"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      27
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "68",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_68"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      28
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "70",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_70"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      29
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "72",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_72"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      30
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "80",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_80"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      31
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "82",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_82"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      32
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "84",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_84"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      33
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "86",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_86"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      34
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "538",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_538"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      35
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "539",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_539"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      36
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "540",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_540"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      37
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "541",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_541"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      38
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "542",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_542"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      39
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "543",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_543"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      40
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "544",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_544"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      41
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "545",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_545"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      42
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "546",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_546"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      43
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "547",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_547"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      44
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "548",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_548"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      45
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "549",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_549"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      46
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "550",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_550"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      47
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "552",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_552"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      48
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "553",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_553"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      49
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "554",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_554"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      50
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "555",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_555"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      51
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "559",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_559"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      52
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "560",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_560"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      53
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "561",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_561"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      54
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "562",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_562"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      55
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "563",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_563"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      56
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "564",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_564"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      57
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "565",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_565"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      58
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "566",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_566"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      59
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "575",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_575"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      60
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "577",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_577"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      61
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "578",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_578"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      62
+                                                                                                  ]
+                                                                          },
+                                                                          {
+                                                                              "Id":  "797",
+                                                                              "Preserve":  {
+                                                                                               "RequiredContextTags":  [
+                                                                                                                           "id_o_797"
+                                                                                                                       ]
+                                                                                           },
+                                                                              "SpriteIndexList":  [
+                                                                                                      63
+                                                                                                  ]
+                                                                          }
+                                                                      ]
+                                                        },
+                                        "GildedChalice":  {
+                                                              "TypeIdentifier":  "(O)",
+                                                              "LocalItemId":  "{{ModId}}_GildedChalice",
+                                                              "ConfigName":  "Gilded Chalice",
+                                                              "SourceTextures":  [
+                                                                                     "Mods/{{ModId}}/objects"
+                                                                                 ],
+                                                              "SourceSpritePerIndex":  1,
+                                                              "SubIconScale":  0,
+                                                              "Rules":  [
+                                                                            {
+                                                                                "Id":  "334",
+                                                                                "Preserve":  {
+                                                                                                 "RequiredContextTags":  [
+                                                                                                                             "id_o_334"
+                                                                                                                         ]
+                                                                                             },
+                                                                                "SpriteIndexList":  [
+                                                                                                        64
+                                                                                                    ]
+                                                                            },
+                                                                            {
+                                                                                "Id":  "335",
+                                                                                "Preserve":  {
+                                                                                                 "RequiredContextTags":  [
+                                                                                                                             "id_o_335"
+                                                                                                                         ]
+                                                                                             },
+                                                                                "SpriteIndexList":  [
+                                                                                                        65
+                                                                                                    ]
+                                                                            },
+                                                                            {
+                                                                                "Id":  "336",
+                                                                                "Preserve":  {
+                                                                                                 "RequiredContextTags":  [
+                                                                                                                             "id_o_336"
+                                                                                                                         ]
+                                                                                             },
+                                                                                "SpriteIndexList":  [
+                                                                                                        66
+                                                                                                    ]
+                                                                            },
+                                                                            {
+                                                                                "Id":  "337",
+                                                                                "Preserve":  {
+                                                                                                 "RequiredContextTags":  [
+                                                                                                                             "id_o_337"
+                                                                                                                         ]
+                                                                                             },
+                                                                                "SpriteIndexList":  [
+                                                                                                        67
+                                                                                                    ]
+                                                                            },
+                                                                            {
+                                                                                "Id":  "910",
+                                                                                "Preserve":  {
+                                                                                                 "RequiredContextTags":  [
+                                                                                                                             "id_o_910"
+                                                                                                                         ]
+                                                                                             },
+                                                                                "SpriteIndexList":  [
+                                                                                                        68
+                                                                                                    ]
+                                                                            }
+                                                                        ]
+                                                          }
+                                    }
+                    }
+                ]
+}

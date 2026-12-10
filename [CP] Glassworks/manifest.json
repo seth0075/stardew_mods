@@ -4,7 +4,8 @@
   "Version": "1.0.0",
   "Description": "Adds new mining nodes, glass materials, beach forage, and glassworking machines.",
   "UniqueID": "Glassworks.ContentPack",
-  "MinimumApiVersion": "4.2.1",
+  "MinimumApiVersion": "4.4.0",
+  "MinimumGameVersion": "1.6.15",
   "ContentPackFor": {
     "UniqueID": "Pathoschild.ContentPatcher",
     "MinimumVersion": "2.0.0"
@@ -14,6 +15,11 @@
       "UniqueID": "mistyspring.ItemExtensions",
       "IsRequired": true,
       "MinimumVersion": "1.15.0"
+    },
+    {
+      "UniqueID": "mushymato.DISCO",
+      "IsRequired": true,
+      "MinimumVersion": "1.1.1"
     }
   ]
 }

@@ -66,8 +66,8 @@ public sealed class GlassworksContentTests
     {
         JsonElement forge = ReadEntries("machines.json", "Data/Machines")["(BC)" + Prefix + "OrnamentalGlassForge"];
         JsonElement[] rules = forge.GetProperty("OutputRules").EnumerateArray().ToArray();
-        JsonElement[] dragons = ProductRules(rules, "GlassDragon");
-        JsonElement[] chalices = ProductRules(rules, "GildedChalice");
+        JsonElement dragon = Assert.Single(ProductRules(rules, "GlassDragon"));
+        JsonElement chalice = Assert.Single(ProductRules(rules, "GildedChalice"));
         int[] gems =
         {
             60, 62, 64, 66, 68, 70, 72, 80, 82, 84, 86,
@@ -75,25 +75,21 @@ public sealed class GlassworksContentTests
             552, 553, 554, 555, 559, 560, 561, 562, 563, 564, 565, 566, 575, 577, 578, 797
         };
         Assert.Equal(gems.Select(id => "(O)" + id).OrderBy(id => id),
-            dragons.SelectMany(Inputs).OrderBy(id => id));
+            Inputs(dragon).OrderBy(id => id));
         Assert.Equal(new[] { "(O)334", "(O)335", "(O)336", "(O)337", "(O)910" },
-            chalices.SelectMany(Inputs));
+            Inputs(chalice));
         JsonElement orb = Assert.Single(rules, rule =>
             rule.GetProperty("OutputItem")[0].GetProperty("ItemId").GetString() == ObjectPrefix + "CelestialOrb");
         Assert.Equal(new[] { "(O)74" }, Inputs(orb));
 
-        foreach (JsonElement rule in dragons.Concat(chalices))
+        foreach (var (rule, product) in new[] { (dragon, "GlassDragon"), (chalice, "GildedChalice") })
         {
-            string input = Assert.Single(Inputs(rule));
             JsonElement output = Assert.Single(rule.GetProperty("OutputItem").EnumerateArray());
-            string product = output.GetProperty("ItemId").GetString()!.Contains("_GlassDragon_")
-                ? "GlassDragon" : "GildedChalice";
-            Assert.Equal(ObjectPrefix + product + "_" + input.Substring(3), output.GetProperty("ItemId").GetString());
+            Assert.Equal(ObjectPrefix + product, output.GetProperty("ItemId").GetString());
             Assert.Equal("DROP_IN", output.GetProperty("PreserveId").GetString());
             Assert.True(output.GetProperty("CopyPrice").GetBoolean());
             Assert.Contains("{0}", output.GetProperty("ObjectInternalName").GetString()!);
-            Assert.Equal("%PRESERVED_DISPLAY_NAME " + (product == "GlassDragon" ? "Glass Dragon" : "Gilded Chalice"),
-                output.GetProperty("ObjectDisplayName").GetString());
+            Assert.Equal("%PRESERVED_DISPLAY_NAME %DISPLAY_NAME", output.GetProperty("ObjectDisplayName").GetString());
             JsonElement modifiers = output.GetProperty("PriceModifiers");
             Assert.Equal("Multiply", modifiers[0].GetProperty("Modification").GetString());
             Assert.Equal(3, modifiers[0].GetProperty("Amount").GetInt32());
@@ -102,26 +98,42 @@ public sealed class GlassworksContentTests
             Assert.False(output.TryGetProperty("CopyQuality", out _));
             Assert.False(output.TryGetProperty("CopyColor", out _));
         }
-        Assert.Equal(40, dragons.Length);
-        Assert.Equal(5, chalices.Length);
-        Assert.Equal(46, rules.Length);
+        Assert.Equal(3, rules.Length);
     }
 
     [Fact]
-    public void ColoredOrnamentsHaveDistinctCatalogEntriesAndValidSpriteTiles()
+    public void ColoredOrnamentsShareShippingIdsAndMapEveryInputToItsOwnSprite()
     {
         var items = ReadEntries("items.json", "Data/Objects");
-        var variants = items.Where(item => item.Key.StartsWith(Prefix + "GlassDragon_", StringComparison.Ordinal)
-            || item.Key.StartsWith(Prefix + "GildedChalice_", StringComparison.Ordinal)).ToArray();
-        Assert.Equal(45, variants.Length);
-        Assert.Equal(45, variants.Select(item => item.Value.GetProperty("DisplayName").GetString()).Distinct().Count());
-        Assert.Equal(Enumerable.Range(24, 45),
-            variants.Select(item => item.Value.GetProperty("SpriteIndex").GetInt32()).OrderBy(index => index));
-        foreach (var variant in variants)
+        var atlases = ReadEntries("ornament_sprites.json", "mushymato.DISCO/Data/{{ModId}}");
+        var forge = ReadEntries("machines.json", "Data/Machines")["(BC)" + Prefix + "OrnamentalGlassForge"];
+        var spriteIndexes = new List<int>();
+        foreach (string product in new[] { "GlassDragon", "GildedChalice" })
         {
-            Assert.Equal("Mods/{{ModId}}/objects", variant.Value.GetProperty("Texture").GetString());
-            Assert.Equal(-26, variant.Value.GetProperty("Category").GetInt32());
+            JsonElement item = items[Prefix + product];
+            Assert.Equal(-26, item.GetProperty("Category").GetInt32());
+            Assert.Equal("Basic", item.GetProperty("Type").GetString());
+            Assert.False(item.TryGetProperty("ExcludeFromShippingCollection", out var excluded) && excluded.GetBoolean());
+            Assert.DoesNotContain(items.Keys, key => key.StartsWith(Prefix + product + "_", StringComparison.Ordinal));
+            JsonElement atlas = atlases[product];
+            Assert.Equal(Prefix + product, atlas.GetProperty("LocalItemId").GetString());
+            Assert.Equal("(O)", atlas.GetProperty("TypeIdentifier").GetString());
+            Assert.Equal("Mods/{{ModId}}/objects", Assert.Single(atlas.GetProperty("SourceTextures").EnumerateArray()).GetString());
+            Assert.Equal(1, atlas.GetProperty("SourceSpritePerIndex").GetInt32());
+            JsonElement recipe = Assert.Single(ProductRules(forge.GetProperty("OutputRules").EnumerateArray(), product));
+            var inputIds = Inputs(recipe).Select(id => id.Substring(3)).OrderBy(id => id);
+            var mappedInputs = new List<string>();
+            foreach (JsonElement spriteRule in atlas.GetProperty("Rules").EnumerateArray())
+            {
+                string id = spriteRule.GetProperty("Id").GetString()!;
+                mappedInputs.Add(id);
+                Assert.Equal("id_o_" + id, Assert.Single(spriteRule.GetProperty("Preserve")
+                    .GetProperty("RequiredContextTags").EnumerateArray()).GetString());
+                spriteIndexes.Add(Assert.Single(spriteRule.GetProperty("SpriteIndexList").EnumerateArray()).GetInt32());
+            }
+            Assert.Equal(inputIds, mappedInputs.OrderBy(id => id));
         }
+        Assert.Equal(Enumerable.Range(24, 45), spriteIndexes.OrderBy(index => index));
         byte[] png = File.ReadAllBytes(ContentPath("assets", "objects.png"));
         int width = BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16, 4));
         int height = BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20, 4));
@@ -129,8 +141,14 @@ public sealed class GlassworksContentTests
         Assert.Equal(144, height);
         Assert.All(items.Values.Where(item => item.GetProperty("Texture").GetString() == "Mods/{{ModId}}/objects"),
             item => Assert.InRange(item.GetProperty("SpriteIndex").GetInt32(), 0, width / 16 * (height / 16) - 1));
-        Assert.DoesNotContain(Prefix + "GlassDragon", items.Keys);
-        Assert.DoesNotContain(Prefix + "GildedChalice", items.Keys);
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(ContentPath("manifest.json")));
+        JsonElement disco = Assert.Single(manifest.RootElement.GetProperty("Dependencies").EnumerateArray(),
+            dep => dep.GetProperty("UniqueID").GetString() == "mushymato.DISCO");
+        Assert.True(disco.GetProperty("IsRequired").GetBoolean());
+        using JsonDocument content = JsonDocument.Parse(File.ReadAllText(ContentPath("content.json")));
+        Assert.Contains(content.RootElement.GetProperty("Changes").EnumerateArray(),
+            change => change.GetProperty("Action").GetString() == "Include"
+                && change.GetProperty("FromFile").GetString() == "data/ornament_sprites.json");
     }
 
     [Fact]
@@ -196,7 +214,7 @@ public sealed class GlassworksContentTests
 
     private static JsonElement[] ProductRules(IEnumerable<JsonElement> rules, string product) =>
         rules.Where(rule => rule.GetProperty("OutputItem")[0].GetProperty("ItemId").GetString()!
-            .StartsWith(ObjectPrefix + product + "_", StringComparison.Ordinal)).ToArray();
+            .Equals(ObjectPrefix + product, StringComparison.Ordinal)).ToArray();
 
     private static Dictionary<string, JsonElement> ReadEntries(string file, string target)
     {

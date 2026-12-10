@@ -31,7 +31,7 @@ The Collections menu has an **Insects** page. Uncaught species appear undiscover
 
 Unless stated otherwise, each recipe consumes one input and produces one item. The forge accepts Copper, Iron, Gold, Iridium, and Radioactive Bars, but not Refined Quartz. Dragons and chalices retain their input identity and sell for `3 * input base price + 350g`, before Artisan bonuses; quality is not copied. The Celestial Orb sells for 6,350g. Blown vessels and small sculptures sell for `2 * primary input base price + 100g`; panels sell for 1.5 times the value of their five glass pieces. Butterfly Panel remains defined for existing saves but has no production recipe.
 
-Each of the 40 dragon ingredients and five chalice bars has its own named item and precolored 16x16 sprite, derived from the original dragon/chalice artwork and the input's vanilla sprite palette. This preserves outlines, transparency, and glass/metal shading without runtime tinting or an extra framework. Only these colored dragon and chalice variants are registered, including in item browsers. Recipes, fuel, processing times, and input-scaled prices are unchanged.
+Dragons share one item ID and chalices share another, so shipping any one of each completes their shipping entries. DISCO selects one of 45 precolored 16x16 sprites based on the preserved input; the distinct artwork, input names, prices, and non-stacking variants remain intact.
 
 The 40 dragon ingredients are Amethyst, Aquamarine, Diamond, Emerald, Jade, Ruby, Topaz; Earth Crystal, Fire Quartz, Frozen Tear, Quartz; Aerinite, Alamite, Baryte, Bixite, Calcite, Celestine, Dolomite, Esperite, Fairy Stone, Fire Opal, Fluorapatite, Geminite, Ghost Crystal, Helvite, Jagoite, Jamborite, Jasper, Kyanite, Lemon Stone, Malachite, Nekoite, Neptunite, Obsidian, Ocean Stone, Opal, Pyrite, Star Shards, Tigerseye; and Pearl. Prismatic Shard is reserved for the orb. Rock-like minerals, including Sandstone and Basalt, are excluded.
 
@@ -42,6 +42,7 @@ Machine crafting unlocks at Mining 3 (Kiln), 4 (Infuser), 5 (Glassworking Statio
 - Stardew Valley with **SMAPI 4.0.0 or later**.
 - **Content Patcher 2.0.0 or later** for `[CP] Carnivorous Crops`.
 - **Item Extensions 1.15.0 or later** for Glassworks (which requires SMAPI 4.2.1 or later).
+- **DISCO 1.1.1 or later** for Glassworks' input-specific ornament sprites (requires SMAPI 4.4.0 and Stardew Valley 1.6.15 or later).
 - Install `[CP] Carnivorous Crops`, `InsectValley`, and Glassworks as separate mod folders. Insect Valley requires both Carnivorous Crops and Glassworks; several bait recipes use Carnivorous Crops' plant-based goods.
 
 Install the three mod folders separately into `Stardew Valley/Mods`:
