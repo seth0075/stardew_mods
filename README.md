@@ -24,18 +24,18 @@ The Collections menu has an **Insects** page. Uncaught species appear undiscover
 |---|---|---|
 | Glass Kiln | 1 Coal | 25 Silica -> 2 Glass; 5 Sandstone -> 1 Glass; 1 Sea Glass -> 5 Glass |
 | Glass Infuser | 1 Glass | Copper Ore -> Colored Glass; Quartz -> Reinforced Glass; Fire Quartz -> Iridescent Glass |
-| Glassblowing Station | 1 Colored Glass | Topaz -> Amber Bottle; Aquamarine -> Azure Vase; Ruby -> Crimson Goblet; Emerald -> Emerald Bowl; Amethyst -> Amethyst Decanter; Diamond -> Opalescent Vase |
+| Glassblowing Station | 1 Glass | Topaz -> Amber Bottle; Aquamarine -> Azure Vase; Ruby -> Crimson Goblet; Emerald -> Emerald Bowl; Amethyst -> Amethyst Decanter; Diamond -> Opalescent Vase |
 | Glassworking Station | 1 Colored Glass | Duck Feather -> Glass Songbird; Tigerseye -> Glass Butterfly; Sea Glass -> Glass Jellyfish; Fairy Rose -> Glass Flower |
 | Stained Glass Maker | 1 Colored Glass | Approved gems -> named Stained Glass (480 minutes) |
-| Ornamental Glass Forge | 1 Iridescent Glass | Approved gems -> named Glass Dragons; metal bars -> named Gilded Chalices; Prismatic Shard -> Celestial Orb |
+| Ornamental Glass Forge | 1 Iridescent Glass | Gem-flavored Stained Glass -> matching Glass Dragons; metal bars -> named Gilded Chalices; Prismatic Shard -> Celestial Orb |
 
-Unless stated otherwise, each recipe consumes one input and produces one item. The forge accepts Copper, Iron, Gold, Iridium, and Radioactive Bars, but not Refined Quartz. Dragons and chalices retain their input identity and sell for `3 * input base price + 350g`, before Artisan bonuses; quality is not copied. Stained Glass sells for `2 * input base price + 100g` and uses the same approved gems as dragons. The Celestial Orb sells for 6,350g. Blown vessels and small sculptures sell for `2 * primary input base price + 100g`.
+Unless stated otherwise, each recipe consumes one input and produces one item. The forge accepts Copper, Iron, Gold, Iridium, and Radioactive Bars, but not Refined Quartz. Dragons retain the stained glass's original gem name and color and sell for `3 * stained glass base price + 350g`; chalices sell for `3 * bar base price + 350g`, before Artisan bonuses. Quality is not copied. Stained Glass sells for `2 * gem base price + 100g`. Raw gems no longer make dragons directly. The Celestial Orb sells for 6,350g. Blown vessels and small sculptures sell for `2 * primary input base price + 100g`.
 
 Dragons, chalices, and stained glass each share one item ID per product, so shipping any one of each completes their shipping entries. DISCO selects precolored 16x16 sprites based on the preserved input; the distinct artwork, input names, prices, and non-stacking variants remain intact. The old stained-glass panel items and their recipes have been removed; existing old panels will no longer resolve after updating.
 
 Glassworks lists individual dragon, chalice, and stained-glass variants in Lookup Anything and CJB Item Spawner when those optional browsers are installed.
 
-The 40 dragon ingredients are Amethyst, Aquamarine, Diamond, Emerald, Jade, Ruby, Topaz; Earth Crystal, Fire Quartz, Frozen Tear, Quartz; Aerinite, Alamite, Baryte, Bixite, Calcite, Celestine, Dolomite, Esperite, Fairy Stone, Fire Opal, Fluorapatite, Geminite, Ghost Crystal, Helvite, Jagoite, Jamborite, Jasper, Kyanite, Lemon Stone, Malachite, Nekoite, Neptunite, Obsidian, Ocean Stone, Opal, Pyrite, Star Shards, Tigerseye; and Pearl. Prismatic Shard is reserved for the orb. Rock-like minerals, including Sandstone and Basalt, are excluded.
+The 40 stained-glass ingredients (and resulting dragon variants) are Amethyst, Aquamarine, Diamond, Emerald, Jade, Ruby, Topaz; Earth Crystal, Fire Quartz, Frozen Tear, Quartz; Aerinite, Alamite, Baryte, Bixite, Calcite, Celestine, Dolomite, Esperite, Fairy Stone, Fire Opal, Fluorapatite, Geminite, Ghost Crystal, Helvite, Jagoite, Jamborite, Jasper, Kyanite, Lemon Stone, Malachite, Nekoite, Neptunite, Obsidian, Ocean Stone, Opal, Pyrite, Star Shards, Tigerseye; and Pearl. Prismatic Shard is reserved for the orb. Rock-like minerals, including Sandstone and Basalt, are excluded.
 
 Machine crafting unlocks at Mining 3 (Kiln), 4 (Infuser), 5 (Glassworking Station, Glassblowing Station, Stained Glass Maker), and 8 (Ornamental Glass Forge). Robin also sells the four new machine recipes for existing saves. All six machines use matching shaded 16x32 sprites. Existing Kilns and Glassworking Stations retain their IDs; already-running batches can finish, but new batches use the revised recipes.
 

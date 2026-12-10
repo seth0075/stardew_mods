@@ -32,7 +32,7 @@
         "{{ModId}}_GlassblowingStation": {
           "Name": "{{ModId}}_GlassblowingStation",
           "DisplayName": "Glassblowing Station",
-          "Description": "Shapes gemstones into fine glass vessels. Requires 1 Colored Glass.",
+          "Description": "Shapes gemstones into fine glass vessels. Requires 1 Glass.",
           "Price": 0,
           "Texture": "Mods/{{ModId}}/machines",
           "SpriteIndex": 3
@@ -48,7 +48,7 @@
         "{{ModId}}_OrnamentalGlassForge": {
           "Name": "{{ModId}}_OrnamentalGlassForge",
           "DisplayName": "Ornamental Glass Forge",
-          "Description": "Turns ornamental gems into dragons, metal bars into chalices, and prismatic shards into celestial orbs. Requires 1 Iridescent Glass.",
+          "Description": "Turns stained glass into matching dragons, metal bars into chalices, and prismatic shards into celestial orbs. Requires 1 Iridescent Glass.",
           "Price": 0,
           "Texture": "Mods/{{ModId}}/machines",
           "SpriteIndex": 5
@@ -207,9 +207,9 @@
         "(BC){{ModId}}_GlassblowingStation": {
           "AdditionalConsumedItems": [
             {
-              "ItemId": "(O){{ModId}}_ColoredGlass",
+              "ItemId": "(O){{ModId}}_Glass",
               "RequiredCount": 1,
-              "InvalidCountMessage": "Requires 1 Colored Glass."
+              "InvalidCountMessage": "Requires 1 Glass."
             }
           ],
           "OutputRules": [
@@ -725,241 +725,281 @@
                 {
                   "Id": "Emerald",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)60",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_60" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Aquamarine",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)62",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_62" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Ruby",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)64",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_64" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Amethyst",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)66",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_66" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Topaz",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)68",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_68" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Jade",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)70",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_70" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Diamond",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)72",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_72" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Quartz",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)80",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_80" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "FireQuartz",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)82",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_82" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "FrozenTear",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)84",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_84" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "EarthCrystal",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)86",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_86" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Alamite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)538",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_538" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Bixite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)539",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_539" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Baryte",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)540",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_540" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Aerinite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)541",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_541" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Calcite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)542",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_542" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Dolomite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)543",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_543" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Esperite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)544",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_544" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Fluorapatite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)545",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_545" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Geminite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)546",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_546" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Helvite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)547",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_547" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Jamborite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)548",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_548" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Jagoite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)549",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_549" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Kyanite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)550",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_550" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Malachite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)552",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_552" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Neptunite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)553",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_553" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "LemonStone",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)554",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_554" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Nekoite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)555",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_555" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Pyrite",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)559",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_559" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "OceanStone",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)560",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_560" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "GhostCrystal",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)561",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_561" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Tigerseye",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)562",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_562" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Jasper",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)563",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_563" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Opal",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)564",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_564" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "FireOpal",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)565",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_565" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Celestine",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)566",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_566" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Obsidian",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)575",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_575" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "FairyStone",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)577",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_577" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "StarShards",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)578",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_578" ],
                   "RequiredCount": 1
                 },
                 {
                   "Id": "Pearl",
                   "Trigger": "ItemPlacedInMachine",
-                  "RequiredItemId": "(O)797",
+                  "RequiredItemId": "(O){{ModId}}_StainedGlass",
+                  "RequiredTags": [ "preserve_sheet_index_797" ],
                   "RequiredCount": 1
                 }
               ],
@@ -969,9 +1009,9 @@
                   "ItemId": "(O){{ModId}}_GlassDragon",
                   "MinStack": 1,
                   "MaxStack": 1,
-                  "ObjectInternalName": "{0} Glass Dragon",
+                  "ObjectInternalName": "{0} Dragon",
                   "ObjectDisplayName": "%PRESERVED_DISPLAY_NAME %DISPLAY_NAME",
-                  "PreserveId": "DROP_IN",
+                  "PreserveId": "DROP_IN_PRESERVE",
                   "CopyPrice": true,
                   "PriceModifiers": [
                     {

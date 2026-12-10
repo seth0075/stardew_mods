@@ -21,7 +21,7 @@ public sealed class GlassworksContentTests
         {
             ["GlassKiln"] = "(O)382",
             ["GlassInfuser"] = ObjectPrefix + "Glass",
-            ["GlassblowingStation"] = ObjectPrefix + "ColoredGlass",
+            ["GlassblowingStation"] = ObjectPrefix + "Glass",
             ["GlassworkingStation"] = ObjectPrefix + "ColoredGlass",
             ["StainedGlassMaker"] = ObjectPrefix + "ColoredGlass",
             ["OrnamentalGlassForge"] = ObjectPrefix + "IridescentGlass"
@@ -45,7 +45,10 @@ public sealed class GlassworksContentTests
                 foreach (JsonElement trigger in rule.GetProperty("Triggers").EnumerateArray())
                 {
                     string input = trigger.GetProperty("RequiredItemId").GetString()!;
-                    Assert.True(inputs.Add(input), $"Ambiguous input {input} in {name}.");
+                    string tags = trigger.TryGetProperty("RequiredTags", out var requiredTags)
+                        ? string.Join(",", requiredTags.EnumerateArray().Select(tag => tag.GetString()))
+                        : "";
+                    Assert.True(inputs.Add(input + "/" + tags), $"Ambiguous input {input} in {name}.");
                     Assert.Equal("ItemPlacedInMachine", trigger.GetProperty("Trigger").GetString());
                     Assert.NotEqual(fuelId, input);
                     if (name != "GlassKiln")
@@ -62,7 +65,7 @@ public sealed class GlassworksContentTests
     }
 
     [Fact]
-    public void ForgeUsesExactlyTheApprovedGemsAndBarsWithInputScaledProducts()
+    public void ForgeUsesApprovedStainedGlassAndBarsWithInputScaledProducts()
     {
         JsonElement forge = ReadEntries("machines.json", "Data/Machines")["(BC)" + Prefix + "OrnamentalGlassForge"];
         JsonElement[] rules = forge.GetProperty("OutputRules").EnumerateArray().ToArray();
@@ -74,8 +77,10 @@ public sealed class GlassworksContentTests
             538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550,
             552, 553, 554, 555, 559, 560, 561, 562, 563, 564, 565, 566, 575, 577, 578, 797
         };
-        Assert.Equal(gems.Select(id => "(O)" + id).OrderBy(id => id),
-            Inputs(dragon).OrderBy(id => id));
+        Assert.All(Inputs(dragon), input => Assert.Equal(ObjectPrefix + "StainedGlass", input));
+        Assert.Equal(gems.Select(id => "preserve_sheet_index_" + id).OrderBy(id => id),
+            dragon.GetProperty("Triggers").EnumerateArray().Select(trigger =>
+                Assert.Single(trigger.GetProperty("RequiredTags").EnumerateArray()).GetString()).OrderBy(id => id));
         Assert.Equal(new[] { "(O)334", "(O)335", "(O)336", "(O)337", "(O)910" },
             Inputs(chalice));
         JsonElement orb = Assert.Single(rules, rule =>
@@ -86,7 +91,7 @@ public sealed class GlassworksContentTests
         {
             JsonElement output = Assert.Single(rule.GetProperty("OutputItem").EnumerateArray());
             Assert.Equal(ObjectPrefix + product, output.GetProperty("ItemId").GetString());
-            Assert.Equal("DROP_IN", output.GetProperty("PreserveId").GetString());
+            Assert.Equal(product == "GlassDragon" ? "DROP_IN_PRESERVE" : "DROP_IN", output.GetProperty("PreserveId").GetString());
             Assert.True(output.GetProperty("CopyPrice").GetBoolean());
             Assert.Contains("{0}", output.GetProperty("ObjectInternalName").GetString()!);
             Assert.Equal("%PRESERVED_DISPLAY_NAME %DISPLAY_NAME", output.GetProperty("ObjectDisplayName").GetString());
@@ -121,7 +126,11 @@ public sealed class GlassworksContentTests
             Assert.Equal("Mods/{{ModId}}/objects", Assert.Single(atlas.GetProperty("SourceTextures").EnumerateArray()).GetString());
             Assert.Equal(1, atlas.GetProperty("SourceSpritePerIndex").GetInt32());
             JsonElement recipe = Assert.Single(ProductRules(forge.GetProperty("OutputRules").EnumerateArray(), product));
-            var inputIds = Inputs(recipe).Select(id => id.Substring(3)).OrderBy(id => id);
+            var inputIds = product == "GlassDragon"
+                ? recipe.GetProperty("Triggers").EnumerateArray().Select(trigger =>
+                    Assert.Single(trigger.GetProperty("RequiredTags").EnumerateArray()).GetString()!
+                        .Substring("preserve_sheet_index_".Length)).OrderBy(id => id)
+                : Inputs(recipe).Select(id => id.Substring(3)).OrderBy(id => id);
             var mappedInputs = new List<string>();
             foreach (JsonElement spriteRule in atlas.GetProperty("Rules").EnumerateArray())
             {
@@ -148,14 +157,16 @@ public sealed class GlassworksContentTests
     }
 
     [Fact]
-    public void StainedGlassUsesDragonGemsWithFasterLowerPricedOutput()
+    public void StainedGlassUsesTheGemsRequiredForDragonVariants()
     {
         var machines = ReadEntries("machines.json", "Data/Machines");
         JsonElement maker = machines["(BC)" + Prefix + "StainedGlassMaker"];
         JsonElement rule = Assert.Single(maker.GetProperty("OutputRules").EnumerateArray());
         JsonElement forge = machines["(BC)" + Prefix + "OrnamentalGlassForge"];
         JsonElement dragon = Assert.Single(ProductRules(forge.GetProperty("OutputRules").EnumerateArray(), "GlassDragon"));
-        Assert.Equal(Inputs(dragon).OrderBy(id => id), Inputs(rule).OrderBy(id => id));
+        Assert.Equal(Inputs(rule).Select(id => "preserve_sheet_index_" + id.Substring(3)).OrderBy(id => id),
+            dragon.GetProperty("Triggers").EnumerateArray().Select(trigger =>
+                Assert.Single(trigger.GetProperty("RequiredTags").EnumerateArray()).GetString()).OrderBy(id => id));
         Assert.Equal(40, Inputs(rule).Length);
         Assert.Equal(480, rule.GetProperty("MinutesUntilReady").GetInt32());
         JsonElement output = Assert.Single(rule.GetProperty("OutputItem").EnumerateArray());

@@ -51,6 +51,7 @@ public sealed class ModEntry : Mod
         if (Helper.ModRegistry.IsLoaded("Glassworks.ContentPack"))
         {
             RunTest("unified Glassworks loads its content", CheckGlassworksContent, ref passed, ref failed);
+            RunTest("dragons consume stained glass and retain its gemstone", CheckGlassworksDragonChain, ref passed, ref failed);
             if (Helper.ModRegistry.IsLoaded("CJBok.ItemSpawner"))
                 RunTest("CJB lists Glassworks product variants", () =>
                     CheckGlassworksBrowserVariants("CJBItemSpawner", "CJBItemSpawner.Framework.ItemData.ItemRepository"), ref passed, ref failed);
@@ -128,9 +129,14 @@ public sealed class ModEntry : Mod
                     continue;
                 foreach (var trigger in rule.Triggers)
                 {
-                    SObject input = CreateObject(trigger.RequiredItemId);
+                    bool dragon = productId == "(O)Glassworks.ContentPack_GlassDragon";
+                    string gemId = dragon
+                        ? trigger.RequiredTags.Single().Substring("preserve_sheet_index_".Length)
+                        : trigger.RequiredItemId;
+                    SObject browserInput = CreateObject(gemId);
+                    SObject input = dragon ? CreateStainedGlass(browserInput) : browserInput;
                     object[] entries = GetVariants(input).Where(entry =>
-                        (string)entry.GetType().GetProperty("Id")!.GetValue(entry)! == productId.Substring(3) + "/" + input.ItemId).ToArray();
+                        (string)entry.GetType().GetProperty("Id")!.GetValue(entry)! == productId.Substring(3) + "/" + browserInput.ItemId).ToArray();
                     Require(entries.Length == 1, $"{assemblyName} did not list exactly one {productId} for {input.Name}.");
                     var create = (Func<Item>)entries[0].GetType().GetProperty("CreateItem")!.GetValue(entries[0])!;
                     Item first = create();
@@ -138,10 +144,14 @@ public sealed class ModEntry : Mod
                     SObject expected = (SObject)MachineDataUtility.GetOutputItem(machine, rule.OutputItem.Single(), input, Game1.player, true, out _);
                     Require(!ReferenceEquals(first, second) && first is SObject actual
                         && actual.QualifiedItemId == expected.QualifiedItemId
-                        && actual.GetPreservedItemId() == input.ItemId
+                        && actual.GetPreservedItemId() == browserInput.ItemId
                         && actual.DisplayName == expected.DisplayName && actual.Price == expected.Price,
                         $"{assemblyName} created an incorrect variant for {input.Name}.");
                     counts[productId] = counts.GetValueOrDefault(productId) + 1;
+                    if (dragon)
+                        Require(GetVariants(browserInput).Count(entry =>
+                            (string)entry.GetType().GetProperty("Id")!.GetValue(entry)! == productId.Substring(3) + "/" + browserInput.ItemId) == 1,
+                            $"{assemblyName} did not discover the dragon through its stained-glass recipe.");
                 }
             }
         }
@@ -153,6 +163,49 @@ public sealed class ModEntry : Mod
             .Select(entry => ((Item)entry.GetType().GetProperty("Item")!.GetValue(entry)!).QualifiedItemId).ToArray();
         Require(appleProducts.Contains("(O)348") && appleProducts.Contains("(O)344"),
             $"{assemblyName} lost original wine or jelly variants.");
+    }
+
+    private static SObject CreateStainedGlass(SObject gem)
+    {
+        SObject maker = CreateObject("(BC)Glassworks.ContentPack_StainedGlassMaker");
+        var data = maker.GetMachineData() ?? throw new InvalidOperationException("Stained Glass Maker data is missing.");
+        Require(MachineDataUtility.TryGetMachineOutputRule(maker, data, MachineOutputTrigger.ItemPlacedInMachine,
+            gem, Game1.player, Game1.currentLocation, out var rule, out _, out _, out _), $"No stained-glass recipe for {gem.ItemId}.");
+        return (SObject)MachineDataUtility.GetOutputItem(maker, rule.OutputItem.Single(), gem, Game1.player, true, out _);
+    }
+
+    private static void CheckGlassworksDragonChain()
+    {
+        SObject forge = CreateObject("(BC)Glassworks.ContentPack_OrnamentalGlassForge");
+        var data = forge.GetMachineData() ?? throw new InvalidOperationException("Glass Forge data is missing.");
+        var dragonRule = data.OutputRules.Single(rule => rule.OutputItem.Single().ItemId == "(O)Glassworks.ContentPack_GlassDragon");
+        SObject? previousDragon = null;
+        foreach (var trigger in dragonRule.Triggers)
+        {
+            string gemId = trigger.RequiredTags.Single().Substring("preserve_sheet_index_".Length);
+            SObject gem = CreateObject(gemId);
+            SObject stainedGlass = CreateStainedGlass(gem);
+            Require(MachineDataUtility.TryGetMachineOutputRule(forge, data, MachineOutputTrigger.ItemPlacedInMachine,
+                stainedGlass, Game1.player, Game1.currentLocation, out var matched, out _, out _, out _) && matched.Id == dragonRule.Id,
+                $"The forge rejected {gem.DisplayName} Stained Glass.");
+            var dragon = (SObject)MachineDataUtility.GetOutputItem(forge, matched.OutputItem.Single(), stainedGlass, Game1.player, true, out _);
+            Require(dragon.GetPreservedItemId() == gem.ItemId && dragon.DisplayName == gem.DisplayName + " Glass Dragon"
+                && dragon.Price == 3 * stainedGlass.Price + 350 && dragon.Quality == 0,
+                $"Incorrect dragon identity or price for {gem.DisplayName}.");
+            Require(dragon.canStackWith(dragon.getOne()) && (previousDragon == null
+                || (dragon.ItemId == previousDragon.ItemId && !dragon.canStackWith(previousDragon))),
+                "Dragon variants must share shipping IDs but only stack with the same gemstone.");
+            previousDragon = dragon;
+            Require(!MachineDataUtility.TryGetMachineOutputRule(forge, data, MachineOutputTrigger.ItemPlacedInMachine,
+                gem, Game1.player, Game1.currentLocation, out _, out _, out _, out _), "The forge still accepts raw gemstones.");
+        }
+        foreach (string? preservedId in new string?[] { null, "568", "74" })
+        {
+            SObject invalid = CreateObject("(O)Glassworks.ContentPack_StainedGlass");
+            invalid.preservedParentSheetIndex.Value = preservedId;
+            Require(!MachineDataUtility.TryGetMachineOutputRule(forge, data, MachineOutputTrigger.ItemPlacedInMachine,
+                invalid, Game1.player, Game1.currentLocation, out _, out _, out _, out _), "The forge accepted unapproved stained glass.");
+        }
     }
 
     private static void CheckTerrariumMaker()

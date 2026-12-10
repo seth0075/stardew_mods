@@ -74,13 +74,14 @@ internal static class BrowserCompatibility
         foreach (T entry in original)
             yield return entry;
 
+        foreach (SObject ingredient in GetVariantInputs(input))
         foreach (string machineId in MachineIds)
         {
             var machine = ItemRegistry.Create<SObject>(machineId);
             MachineData data = machine.GetMachineData()
                 ?? throw new InvalidOperationException($"Glassworks machine {machineId} has no machine data.");
             if (!MachineDataUtility.TryGetMachineOutputRule(machine, data, MachineOutputTrigger.ItemPlacedInMachine,
-                input, Game1.player, Game1.currentLocation, out MachineOutputRule rule, out _, out _, out _))
+                ingredient, Game1.player, Game1.currentLocation, out MachineOutputRule rule, out _, out _, out _))
                 continue;
 
             MachineItemOutput output = rule.OutputItem.Single();
@@ -89,10 +90,30 @@ internal static class BrowserCompatibility
                 && output.ItemId != "(O)Glassworks.ContentPack_GildedChalice")
                 continue;
 
-            Func<T, Item> createItem = entry => MachineDataUtility.GetOutputItem(machine, output, input, Game1.player, true, out _)
-                ?? throw new InvalidOperationException($"Glassworks machine {machineId} failed to create a product for {input.QualifiedItemId}.");
+            Func<T, Item> createItem = entry => CreateProduct(machine, output, ingredient);
+            string variantId = output.PreserveId == "DROP_IN_PRESERVE" ? ingredient.GetPreservedItemId() : ingredient.ItemId;
             yield return (T)Activator.CreateInstance(typeof(T), itemType.Identifier,
-                output.ItemId.Substring(itemType.Identifier.Length) + "/" + input.ItemId, createItem)!;
+                output.ItemId.Substring(itemType.Identifier.Length) + "/" + variantId, createItem)!;
         }
     }
+
+    private static IEnumerable<SObject> GetVariantInputs(SObject input)
+    {
+        yield return input;
+
+        var maker = ItemRegistry.Create<SObject>("(BC)Glassworks.ContentPack_StainedGlassMaker");
+        MachineData data = maker.GetMachineData()
+            ?? throw new InvalidOperationException("The Stained Glass Maker has no machine data.");
+        if (MachineDataUtility.TryGetMachineOutputRule(maker, data, MachineOutputTrigger.ItemPlacedInMachine,
+            input, Game1.player, Game1.currentLocation, out MachineOutputRule rule, out _, out _, out _))
+        {
+            MachineItemOutput output = rule.OutputItem.Single();
+            if (output.ItemId == "(O)Glassworks.ContentPack_StainedGlass")
+                yield return CreateProduct(maker, output, input);
+        }
+    }
+
+    private static SObject CreateProduct(SObject machine, MachineItemOutput output, SObject input) =>
+        MachineDataUtility.GetOutputItem(machine, output, input, Game1.player, true, out _) as SObject
+            ?? throw new InvalidOperationException($"Glassworks machine {machine.QualifiedItemId} failed to create a product for {input.QualifiedItemId}.");
 }
