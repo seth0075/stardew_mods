@@ -1,0 +1,16 @@
+{
+  "Name": "Glassworks",
+  "Author": "Glassworks",
+  "Version": "1.0.0",
+  "Description": "Adds mining nodes, glass materials, beach forage, and glassworking machines.",
+  "UniqueID": "Glassworks.ContentPack",
+  "EntryDll": "Glassworks.Core.dll",
+  "MinimumApiVersion": "4.4.0",
+  "MinimumGameVersion": "1.6.15",
+  "Dependencies": [
+    { "UniqueID": "mistyspring.ItemExtensions", "IsRequired": true, "MinimumVersion": "1.15.0" },
+    { "UniqueID": "mushymato.DISCO", "IsRequired": true, "MinimumVersion": "1.1.1" },
+    { "UniqueID": "Pathoschild.LookupAnything", "IsRequired": false },
+    { "UniqueID": "CJBok.ItemSpawner", "IsRequired": false }
+  ]
+}

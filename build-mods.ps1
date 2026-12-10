@@ -64,13 +64,6 @@ try {
         }
     }
 
-    $glassworksPath = Join-Path $PSScriptRoot '[CP] Glassworks'
-    if (-not (Test-Path -LiteralPath (Join-Path $glassworksPath 'manifest.json') -PathType Leaf)) {
-        throw "The Glassworks content pack manifest wasn't found at '$glassworksPath'."
-    }
-
-    Copy-Item -LiteralPath $glassworksPath -Destination $stagingModsPath -Recurse
-
     $stagedModFolders = @(Get-ChildItem -LiteralPath $stagingModsPath -Directory | Sort-Object Name)
     if ($stagedModFolders.Count -eq 0) {
         throw 'The build completed but did not stage any mod folders.'
@@ -86,9 +79,24 @@ try {
         'CarnivorousPlants',
         'CarnivorousPlants.Core',
         'InsectValley.Core',
-        '[CP] Insect Valley'
+        '[CP] Insect Valley',
+        'Glassworks',
+        '[CP] Glassworks'
     )
     $managedModFolderNames = @($legacyModFolderNames + $stagedModFolders.Name | Select-Object -Unique)
+
+    foreach ($folderName in @('Glassworks', '[CP] Glassworks')) {
+        $manifestPath = Join-Path (Join-Path $modsPath $folderName) 'manifest.json'
+        if (Test-Path -LiteralPath (Join-Path $modsPath $folderName)) {
+            if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) {
+                throw "Cannot replace legacy '$folderName': its manifest is missing."
+            }
+            $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+            if ($manifest.UniqueID -ne 'Glassworks.ContentPack') {
+                throw "Cannot replace legacy '$folderName': its manifest belongs to '$($manifest.UniqueID)'."
+            }
+        }
+    }
 
     foreach ($folderName in $managedModFolderNames) {
         $installedPath = Join-Path $modsPath $folderName

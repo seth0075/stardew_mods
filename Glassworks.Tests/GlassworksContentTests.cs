@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text.Json;
 using Xunit;
 
-namespace CarnivorousCrops.Tests;
+namespace Glassworks.Tests;
 
 public sealed class GlassworksContentTests
 {
@@ -145,10 +145,6 @@ public sealed class GlassworksContentTests
         JsonElement disco = Assert.Single(manifest.RootElement.GetProperty("Dependencies").EnumerateArray(),
             dep => dep.GetProperty("UniqueID").GetString() == "mushymato.DISCO");
         Assert.True(disco.GetProperty("IsRequired").GetBoolean());
-        using JsonDocument content = JsonDocument.Parse(File.ReadAllText(ContentPath("content.json")));
-        Assert.Contains(content.RootElement.GetProperty("Changes").EnumerateArray(),
-            change => change.GetProperty("Action").GetString() == "Include"
-                && change.GetProperty("FromFile").GetString() == "data/ornament_sprites.json");
     }
 
     [Fact]
@@ -207,11 +203,6 @@ public sealed class GlassworksContentTests
         byte[] png = File.ReadAllBytes(ContentPath("assets", "stained_glass.png"));
         Assert.Equal(128, BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(16, 4)));
         Assert.Equal(80, BinaryPrimitives.ReadInt32BigEndian(png.AsSpan(20, 4)));
-        using JsonDocument content = JsonDocument.Parse(File.ReadAllText(ContentPath("content.json")));
-        Assert.Contains(content.RootElement.GetProperty("Changes").EnumerateArray(),
-            change => change.GetProperty("Action").GetString() == "Load"
-                && change.GetProperty("Target").GetString() == "Mods/{{ModId}}/stained_glass"
-                && change.GetProperty("FromFile").GetString() == "assets/stained_glass.png");
     }
 
     [Fact]

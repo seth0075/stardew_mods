@@ -33,6 +33,8 @@ Unless stated otherwise, each recipe consumes one input and produces one item. T
 
 Dragons, chalices, and stained glass each share one item ID per product, so shipping any one of each completes their shipping entries. DISCO selects precolored 16x16 sprites based on the preserved input; the distinct artwork, input names, prices, and non-stacking variants remain intact. The old stained-glass panel items and their recipes have been removed; existing old panels will no longer resolve after updating.
 
+Glassworks lists individual dragon, chalice, and stained-glass variants in Lookup Anything and CJB Item Spawner when those optional browsers are installed.
+
 The 40 dragon ingredients are Amethyst, Aquamarine, Diamond, Emerald, Jade, Ruby, Topaz; Earth Crystal, Fire Quartz, Frozen Tear, Quartz; Aerinite, Alamite, Baryte, Bixite, Calcite, Celestine, Dolomite, Esperite, Fairy Stone, Fire Opal, Fluorapatite, Geminite, Ghost Crystal, Helvite, Jagoite, Jamborite, Jasper, Kyanite, Lemon Stone, Malachite, Nekoite, Neptunite, Obsidian, Ocean Stone, Opal, Pyrite, Star Shards, Tigerseye; and Pearl. Prismatic Shard is reserved for the orb. Rock-like minerals, including Sandstone and Basalt, are excluded.
 
 Machine crafting unlocks at Mining 3 (Kiln), 4 (Infuser), 5 (Glassworking Station, Glassblowing Station, Stained Glass Maker), and 8 (Ornamental Glass Forge). Robin also sells the four new machine recipes for existing saves. All six machines use matching shaded 16x32 sprites. Existing Kilns and Glassworking Stations retain their IDs; already-running batches can finish, but new batches use the revised recipes.
@@ -43,15 +45,15 @@ Machine crafting unlocks at Mining 3 (Kiln), 4 (Infuser), 5 (Glassworking Statio
 - **Content Patcher 2.0.0 or later** for `[CP] Carnivorous Crops`.
 - **Item Extensions 1.15.0 or later** for Glassworks (which requires SMAPI 4.2.1 or later).
 - **DISCO 1.1.1 or later** for Glassworks' input-specific ornament sprites (requires SMAPI 4.4.0 and Stardew Valley 1.6.15 or later).
-- Install `[CP] Carnivorous Crops`, `InsectValley`, and Glassworks as separate mod folders. Insect Valley requires both Carnivorous Crops and Glassworks; several bait recipes use Carnivorous Crops' plant-based goods.
+- Install `[CP] Carnivorous Crops`, `InsectValley`, and `Glassworks.Core` as separate mod folders. Insect Valley requires both Carnivorous Crops and Glassworks; several bait recipes use Carnivorous Crops' plant-based goods. Neither item browser is required.
 
-Install the three mod folders separately into `Stardew Valley/Mods`:
+Install the mod folders separately into `Stardew Valley/Mods`:
 
 ```text
 Mods/
 ├── [CP] Carnivorous Crops/
 ├── InsectValley/
-└── Glassworks/
+└── Glassworks.Core/
 ```
 
 Do not install the source-code folders from this repository as mod folders. Use the folders from a release or the developer build output.
@@ -66,12 +68,14 @@ Do not install the source-code folders from this repository as mod folders. Use 
 
 When upgrading an older installation, remove the legacy `Mods/CarnivorousPlants` folder and any old split `Mods/InsectValley` folder before installing the current two folders. Insect and bait IDs use the `InsectValley.Core` namespace; saves or other content referring to their former `CarnivorousCrops.ContentPack` IDs may need those items replaced or references updated.
 
+When upgrading Glassworks, remove the old `Mods/Glassworks`, `Mods/[CP] Glassworks`, and standalone `Mods/Glassworks.Core` folders before installing the new `Glassworks.Core` folder. The mod ID and existing item IDs are unchanged.
+
 ## For developers
 
 ### Repository layout
 
 - `[CP] Carnivorous Crops/` is a content-only Content Patcher pack. Its `content.json`, `data/`, and `assets/` define the crops, seeds, plant products, machine outputs, recipes, and sprites. There is no C# project for this mod.
-- `[CP] Glassworks/` is a content-only Content Patcher pack. It registers custom mine resources with Item Extensions and uses native `MachineData.AdditionalConsumedItems` for machine-wide fuel. Each input has only one output rule per machine. The forge uses explicit ID triggers for its approved ingredients, avoiding changes to vanilla items' tags, and native preserved-name and price fields for its variants.
+- `Glassworks.Core/` contains the complete Glassworks SMAPI mod, including its `data/` and `assets/`. It registers the data and textures, including Item Extensions resources and DISCO sprite rules, and adds variants to supported browsers without changing shared shipping IDs. It retains the `Glassworks.ContentPack` item namespace for save compatibility. Its machines use native `MachineData.AdditionalConsumedItems` for machine-wide fuel.
 - `InsectValley.Core/` is the SMAPI C# mod. `data/` defines insect, bait, tool, and recipe data; `assets/` contains their textures. The `InsectValleyContent` class loads these definitions into the game's data assets.
 - Insect definitions include custom fields for type, rarity, catch locations, seasons, times, and weight. `InsectDataCache` parses and indexes them; `InsectCatchRules` and `InsectCatchService` determine and perform catches. Harmony patches in `BugNetPatches` connect the nets to the game's tool behavior, while `InsectCollectionPatches` adds the insect collection page.
 - Successful catches are stored per player in `Farmer.modData` under the `InsectValley.Core/Caught/` key prefix.
@@ -79,6 +83,7 @@ When upgrading an older installation, remove the legacy `Mods/CarnivorousPlants`
 - CJB Item Spawner hard-codes vanilla flavored variants, so `TerrariumBrowserCompatibility` optionally extends its variant enumeration through Harmony. Browser entries use the same native machine output path as production, keeping names, prices, tint, and insect identity consistent. This adds no new item IDs or required dependencies and leaves existing terrariums unchanged.
 - `InsectValley.Tests/` contains unit tests for data and catch rules. `InsectValley.Tests/GameAcceptanceTests/` contains a separate in-game validation mod.
 - `CarnivorousCrops.Tests/` tests the Content Patcher pack's data.
+- `Glassworks.Tests/` tests Glassworks machine recipes, product data, and sprite mappings.
 
 ### Build and test
 
@@ -88,15 +93,16 @@ From the repository root, rebuild and stage the mods with:
 .\build-mods.ps1
 ```
 
-The script discovers SMAPI projects from their manifests, skips test projects, stages the build, and replaces this repository's current and legacy mod folders in the resolved Stardew Valley `Mods` directory. The Insect Valley build also stages the `[CP] Carnivorous Crops` pack, and the script stages `[CP] Glassworks`. Package all three mod folders separately for release.
+The script discovers SMAPI projects from their manifests, skips test projects, stages the build, and replaces this repository's current and legacy mod folders in the resolved Stardew Valley `Mods` directory. The Insect Valley build also stages the `[CP] Carnivorous Crops` pack; the Glassworks build includes its data and sprites in `Glassworks.Core`. Package the three mod folders separately for release.
 
 Run the unit tests with:
 
 ```powershell
 dotnet test CarnivorousCrops.Tests\CarnivorousCrops.Tests.csproj
 dotnet test InsectValley.Tests\InsectValley.Tests.csproj
+dotnet test Glassworks.Tests\Glassworks.Tests.csproj
 ```
 
-To run the in-game acceptance checks, build `InsectValley.Tests\GameAcceptanceTests\CarnivorousPlants.GameAcceptanceTests.csproj`, then copy its output DLL and `manifest.json` to a new `Mods\CarnivorousPlants.GameAcceptanceTests` folder. Launch SMAPI with Content Patcher, Carnivorous Crops, Glassworks and its dependencies, and Insect Valley enabled, then load a save. The harness checks loaded crop schedules and harvest items, artisan machine outputs, terrarium output, insect and bait data, legendary insects, and bug-net attachments. If installed, it also checks CJB variants for all 268 insects and UI Info Suite 2 Alternative's actual terrarium previews; absent optional mods are explicitly skipped. It reports `PASS` and `FAIL` entries plus a final summary in the SMAPI log; the checks are read-only.
+To run the in-game acceptance checks, build `InsectValley.Tests\GameAcceptanceTests\CarnivorousPlants.GameAcceptanceTests.csproj`, then copy its output DLL and `manifest.json` to a new `Mods\CarnivorousPlants.GameAcceptanceTests` folder. Launch SMAPI with Content Patcher, Carnivorous Crops, Glassworks and its dependencies, and Insect Valley enabled, then load a save. The harness checks loaded crop schedules and harvest items, artisan machine outputs, terrarium output, insect and bait data, legendary insects, and bug-net attachments. If installed, it also checks CJB variants for all 268 insects, both browsers' Glassworks variants, and UI Info Suite 2 Alternative's actual terrarium previews; absent optional mods are explicitly skipped. It reports `PASS` and `FAIL` entries plus a final summary in the SMAPI log; the checks are read-only.
 
 The Insect Valley core project targets .NET 6 and uses `Pathoschild.Stardew.ModBuildConfig`. Its unit-test project targets .NET 10.

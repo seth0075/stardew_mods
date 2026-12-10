@@ -21,7 +21,7 @@
     <ProjectReference Include="..\InsectValley.Core\InsectValley.Core.csproj" />
     <Compile Remove="GameAcceptanceTests\**\*.cs" />
     <None Include="..\[CP] Carnivorous Crops\manifest.json" Link="Content\Crops\manifest.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\[CP] Glassworks\manifest.json" Link="Content\Glassworks\manifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\Glassworks.Core\manifest.json" Link="Content\Glassworks\manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\InsectValley.Core\manifest.json" Link="Content\Insect Valley\manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\InsectValley.Core\data\**\*.json" Link="Content\Insect Valley\data\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

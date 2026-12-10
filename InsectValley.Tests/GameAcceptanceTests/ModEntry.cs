@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.GameData.Locations;
 using StardewValley.GameData.Machines;
+using StardewValley.GameData.Shops;
 using StardewValley.Inventories;
 using StardewValley.Internal;
 using StardewValley.Objects;
@@ -45,6 +48,16 @@ public sealed class ModEntry : Mod
             RunTest("CJB lists independently spawnable insect terrariums", CheckCjbTerrariumVariants, ref passed, ref failed);
         else
             Monitor.Log("SKIP CJB terrarium variants: CJB Item Spawner isn't installed.", LogLevel.Info);
+        if (Helper.ModRegistry.IsLoaded("Glassworks.ContentPack"))
+        {
+            RunTest("unified Glassworks loads its content", CheckGlassworksContent, ref passed, ref failed);
+            if (Helper.ModRegistry.IsLoaded("CJBok.ItemSpawner"))
+                RunTest("CJB lists Glassworks product variants", () =>
+                    CheckGlassworksBrowserVariants("CJBItemSpawner", "CJBItemSpawner.Framework.ItemData.ItemRepository"), ref passed, ref failed);
+            if (Helper.ModRegistry.IsLoaded("Pathoschild.LookupAnything"))
+                RunTest("Lookup Anything lists Glassworks product variants", () =>
+                    CheckGlassworksBrowserVariants("LookupAnything", "Pathoschild.Stardew.Common.Items.ItemRepository"), ref passed, ref failed);
+        }
         if (Helper.ModRegistry.IsLoaded("DazUki.UIInfoSuite2Alt"))
             RunTest("UI Info Suite previews insect terrarium products", CheckTerrariumTooltips, ref passed, ref failed);
         else
@@ -54,6 +67,92 @@ public sealed class ModEntry : Mod
             $"Acceptance suite complete: {passed} passed, {failed} failed.",
             failed == 0 ? LogLevel.Info : LogLevel.Error
         );
+    }
+
+    private void CheckGlassworksContent()
+    {
+        const string prefix = "Glassworks.ContentPack_";
+        Require(CreateObject("(O)" + prefix + "SeaGlass").ItemId == prefix + "SeaGlass",
+            "Glassworks Sea Glass is missing.");
+        Require(CreateObject("(BC)" + prefix + "GlassKiln").GetMachineData() != null,
+            "Glassworks Kiln data is missing.");
+        var locations = Helper.GameContent.Load<Dictionary<string, LocationData>>("Data/Locations");
+        Require(locations["Beach"].Forage.Any(item => item.Id == prefix + "SeaGlass"),
+            "Glassworks Beach forage is missing.");
+        var shops = Helper.GameContent.Load<Dictionary<string, ShopData>>("Data/Shops");
+        Require(shops["Carpenter"].Items.Count(item => item.Id.StartsWith(prefix)) == 4,
+            "Glassworks machine recipes are missing from Robin's shop.");
+        foreach (string texture in new[] { "silica_node", "sandstone_node", "glass_node", "objects", "stained_glass", "sea_glass", "machines" })
+            Require(Helper.GameContent.Load<Texture2D>("Mods/Glassworks.ContentPack/" + texture).Width > 0,
+                $"Glassworks texture {texture} is missing.");
+
+        CheckFrameworkEntries("ItemExtensions", "ItemExtensions.Models.ResourceData",
+            "Mods/mistyspring.ItemExtensions/Resources", prefix + "SilicaNode", prefix + "SandstoneNode", prefix + "GlassNode");
+        CheckFrameworkEntries("DynamicItemSpriteCompositor", "DynamicItemSpriteCompositor.Models.ItemSpriteRuleAtlas",
+            "mushymato.DISCO/Data/Glassworks.ContentPack", "GlassDragon", "GildedChalice", "StainedGlass");
+    }
+
+    private void CheckFrameworkEntries(string assemblyName, string typeName, string assetName, params string[] keys)
+    {
+        Type valueType = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == assemblyName)
+            .GetType(typeName, throwOnError: true)!;
+        Type dictionaryType = typeof(Dictionary<,>).MakeGenericType(typeof(string), valueType);
+        MethodInfo load = typeof(IGameContentHelper).GetMethods().Single(method => method.Name == "Load"
+            && method.GetParameters()[0].ParameterType == typeof(string));
+        var data = (System.Collections.IDictionary)load.MakeGenericMethod(dictionaryType).Invoke(Helper.GameContent, new object[] { assetName })!;
+        foreach (string key in keys)
+            Require(data.Contains(key), $"Missing {key} in {assetName}.");
+    }
+
+    private static void CheckGlassworksBrowserVariants(string assemblyName, string repositoryName)
+    {
+        Assembly assembly = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == assemblyName);
+        Type type = assembly.GetType(repositoryName, throwOnError: true)!;
+        object repository = Activator.CreateInstance(type)!;
+        MethodInfo getVariants = type.GetMethod("GetFlavoredObjectVariants", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        IEnumerable<object> GetVariants(SObject input) =>
+            ((System.Collections.IEnumerable)getVariants.Invoke(repository, new object[]
+            {
+                ItemRegistry.GetObjectTypeDefinition(), input, ItemRegistry.GetObjectTypeDefinition()
+            })!).Cast<object>().Where(entry => entry != null);
+
+        var counts = new Dictionary<string, int>();
+        foreach (string machineId in new[] { "StainedGlassMaker", "OrnamentalGlassForge" })
+        {
+            SObject machine = CreateObject("(BC)Glassworks.ContentPack_" + machineId);
+            var data = machine.GetMachineData() ?? throw new InvalidOperationException("Glassworks machine data is missing.");
+            foreach (var rule in data.OutputRules)
+            {
+                string productId = rule.OutputItem.Single().ItemId;
+                if (productId == "(O)Glassworks.ContentPack_CelestialOrb")
+                    continue;
+                foreach (var trigger in rule.Triggers)
+                {
+                    SObject input = CreateObject(trigger.RequiredItemId);
+                    object[] entries = GetVariants(input).Where(entry =>
+                        (string)entry.GetType().GetProperty("Id")!.GetValue(entry)! == productId.Substring(3) + "/" + input.ItemId).ToArray();
+                    Require(entries.Length == 1, $"{assemblyName} did not list exactly one {productId} for {input.Name}.");
+                    var create = (Func<Item>)entries[0].GetType().GetProperty("CreateItem")!.GetValue(entries[0])!;
+                    Item first = create();
+                    Item second = create();
+                    SObject expected = (SObject)MachineDataUtility.GetOutputItem(machine, rule.OutputItem.Single(), input, Game1.player, true, out _);
+                    Require(!ReferenceEquals(first, second) && first is SObject actual
+                        && actual.QualifiedItemId == expected.QualifiedItemId
+                        && actual.GetPreservedItemId() == input.ItemId
+                        && actual.DisplayName == expected.DisplayName && actual.Price == expected.Price,
+                        $"{assemblyName} created an incorrect variant for {input.Name}.");
+                    counts[productId] = counts.GetValueOrDefault(productId) + 1;
+                }
+            }
+        }
+        Require(counts.GetValueOrDefault("(O)Glassworks.ContentPack_GlassDragon") == 40
+            && counts.GetValueOrDefault("(O)Glassworks.ContentPack_StainedGlass") == 40
+            && counts.GetValueOrDefault("(O)Glassworks.ContentPack_GildedChalice") == 5,
+            $"{assemblyName} has incorrect Glassworks variant counts.");
+        var appleProducts = GetVariants(CreateObject("(O)613"))
+            .Select(entry => ((Item)entry.GetType().GetProperty("Item")!.GetValue(entry)!).QualifiedItemId).ToArray();
+        Require(appleProducts.Contains("(O)348") && appleProducts.Contains("(O)344"),
+            $"{assemblyName} lost original wine or jelly variants.");
     }
 
     private static void CheckTerrariumMaker()

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <EnableHarmony>true</EnableHarmony>
+    <EnableModDeploy>false</EnableModDeploy>
+    <EnableModZip>false</EnableModZip>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Pathoschild.Stardew.ModBuildConfig" Version="4.*" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(GamePath)\smapi-internal\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="DeployGlassworksCore" AfterTargets="Build" Condition="'$(GameModsPath)' != ''">
+    <PropertyGroup>
+      <GlassworksSource>$(MSBuildProjectDirectory)</GlassworksSource>
+      <GlassworksDestination>$(GameModsPath)\Glassworks.Core</GlassworksDestination>
+    </PropertyGroup>
+    <ItemGroup>
+      <RequiredGlassworksFile Include="$(GlassworksSource)\data\items.json;$(GlassworksSource)\data\machines.json;$(GlassworksSource)\data\nodes.json;$(GlassworksSource)\data\ornament_sprites.json;$(GlassworksSource)\data\crafting_recipes.json;$(GlassworksSource)\data\forage.json;$(GlassworksSource)\assets\silica_node.png;$(GlassworksSource)\assets\sandstone_node.png;$(GlassworksSource)\assets\glass_node.png;$(GlassworksSource)\assets\objects.png;$(GlassworksSource)\assets\stained_glass.png;$(GlassworksSource)\assets\sea_glass.png;$(GlassworksSource)\assets\machines.png" />
+      <GlassworksAssets Include="$(GlassworksSource)\assets\**\*" />
+      <GlassworksData Include="$(GlassworksSource)\data\**\*.json" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(RequiredGlassworksFile.Identity)')" Text="Missing required Glassworks file: %(RequiredGlassworksFile.Identity)" />
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\manifest.json" DestinationFolder="$(GameModsPath)\Glassworks.Core" />
+    <Copy SourceFiles="@(GlassworksAssets)" DestinationFiles="@(GlassworksAssets->'$(GlassworksDestination)\assets\%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="@(GlassworksData)" DestinationFiles="@(GlassworksData->'$(GlassworksDestination)\data\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>

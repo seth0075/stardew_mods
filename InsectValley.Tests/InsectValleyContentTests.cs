@@ -22,6 +22,8 @@ public sealed class InsectValleyContentTests
 
         Assert.Equal("CarnivorousCrops.ContentPack", cropsManifest.RootElement.GetProperty("UniqueID").GetString());
         Assert.Equal("Glassworks.ContentPack", glassworksManifest.RootElement.GetProperty("UniqueID").GetString());
+        Assert.Equal("Glassworks.Core.dll", glassworksManifest.RootElement.GetProperty("EntryDll").GetString());
+        Assert.False(glassworksManifest.RootElement.TryGetProperty("ContentPackFor", out _));
         Assert.Equal("InsectValley.Core", insectManifest.RootElement.GetProperty("UniqueID").GetString());
         Assert.Equal("InsectValley.Core.dll", insectManifest.RootElement.GetProperty("EntryDll").GetString());
         Assert.False(insectManifest.RootElement.TryGetProperty("ContentPackFor", out _));
