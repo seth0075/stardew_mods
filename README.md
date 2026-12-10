@@ -81,9 +81,11 @@ When upgrading Glassworks, remove the old `Mods/Glassworks`, `Mods/[CP] Glasswor
 - Successful catches are stored per player in `Farmer.modData` under the `InsectValley.Core/Caught/` key prefix.
 - The Terrarium Maker uses the registered `InsectValley.Core_TERRARIUM DROP_IN_ID` item query for sprite-based glass tinting, rather than an `OutputMethod` that UI Info Suite skips. Native machine fields still handle the preserved insect name and price multiplier. The query accepts any object for static previews, like vanilla's `FLAVORED_ITEM`; machine triggers restrict production to insects.
 - CJB Item Spawner hard-codes vanilla flavored variants, so `TerrariumBrowserCompatibility` optionally extends its variant enumeration through Harmony. Browser entries use the same native machine output path as production, keeping names, prices, tint, and insect identity consistent. This adds no new item IDs or required dependencies and leaves existing terrariums unchanged.
+- Both browser integrations use non-generic Harmony entry points with typed delegates internally, so Harmony can rebuild their shared CJB patch chain without losing generic type arguments.
 - `InsectValley.Tests/` contains unit tests for data and catch rules. `InsectValley.Tests/GameAcceptanceTests/` contains a separate in-game validation mod.
 - `CarnivorousCrops.Tests/` tests the Content Patcher pack's data.
 - `Glassworks.Tests/` tests Glassworks machine recipes, product data, and sprite mappings.
+- `Glassworks.Tests/BrowserCompatibilityTests/` is a standalone .NET 6 integration test that checks both mods' Harmony patches together against installed browser assemblies, in both registration orders.
 
 ### Build and test
 
@@ -101,6 +103,12 @@ Run the unit tests with:
 dotnet test CarnivorousCrops.Tests\CarnivorousCrops.Tests.csproj
 dotnet test InsectValley.Tests\InsectValley.Tests.csproj
 dotnet test Glassworks.Tests\Glassworks.Tests.csproj
+```
+
+With the .NET 6 runtime, CJB Item Spawner, and Lookup Anything installed, run the browser patch regression test (adjust the game and mods paths as needed):
+
+```powershell
+dotnet run --project Glassworks.Tests\BrowserCompatibilityTests\Glassworks.BrowserCompatibilityTests.csproj -- "C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley" "$env:APPDATA\Stardrop\Data\Selected Mods"
 ```
 
 To run the in-game acceptance checks, build `InsectValley.Tests\GameAcceptanceTests\CarnivorousPlants.GameAcceptanceTests.csproj`, then copy its output DLL and `manifest.json` to a new `Mods\CarnivorousPlants.GameAcceptanceTests` folder. Launch SMAPI with Content Patcher, Carnivorous Crops, Glassworks and its dependencies, and Insect Valley enabled, then load a save. The harness checks loaded crop schedules and harvest items, artisan machine outputs, terrarium output, insect and bait data, legendary insects, and bug-net attachments. If installed, it also checks CJB variants for all 268 insects, both browsers' Glassworks variants, and UI Info Suite 2 Alternative's actual terrarium previews; absent optional mods are explicitly skipped. It reports `PASS` and `FAIL` entries plus a final summary in the SMAPI log; the checks are read-only.

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using StardewModdingAPI;
 using StardewValley;
@@ -12,6 +13,7 @@ namespace Glassworks.Core;
 
 internal static class BrowserCompatibility
 {
+    private static readonly Dictionary<MethodBase, Func<object, SObject, IItemDataDefinition, object>> VariantAppenders = new();
     private static readonly string[] MachineIds =
     {
         "(BC)Glassworks.ContentPack_StainedGlassMaker",
@@ -47,20 +49,24 @@ internal static class BrowserCompatibility
             return;
         }
 
-        var postfix = AccessTools.Method(typeof(BrowserCompatibility), nameof(AddVariantsPostfix))
+        var append = AccessTools.Method(typeof(BrowserCompatibility), nameof(AppendVariantsResult))
             .MakeGenericMethod(entryType);
-        harmony.Patch(method, postfix: new HarmonyMethod(postfix));
+        VariantAppenders[method!] = append.CreateDelegate<Func<object, SObject, IItemDataDefinition, object>>();
+        harmony.Patch(method, postfix: new HarmonyMethod(typeof(BrowserCompatibility), nameof(AddVariantsPostfix)));
         monitor.Log($"Enabled Glassworks variants in {browserName}.", LogLevel.Debug);
     }
 
-    private static void AddVariantsPostfix<T>(SObject? item, IItemDataDefinition itemType, ref IEnumerable<T> __result)
-        where T : class
+    // Harmony loses closed generic method arguments when another mod rebuilds the same patch chain.
+    private static void AddVariantsPostfix(MethodBase __originalMethod, SObject? item, IItemDataDefinition itemType, ref object __result)
     {
         if (item == null)
             return;
 
-        __result = AppendVariants(__result, item, itemType);
+        __result = VariantAppenders[__originalMethod](__result, item, itemType);
     }
+
+    private static object AppendVariantsResult<T>(object original, SObject input, IItemDataDefinition itemType)
+        where T : class => AppendVariants((IEnumerable<T>)original, input, itemType);
 
     private static IEnumerable<T> AppendVariants<T>(IEnumerable<T> original, SObject input, IItemDataDefinition itemType)
         where T : class

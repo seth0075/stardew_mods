@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="BrowserCompatibilityTests\**\*.cs" />
     <None Include="..\Glassworks.Core\manifest.json" Link="Content\Glassworks\manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\Glassworks.Core\data\*.json" Link="Content\Glassworks\data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\Glassworks.Core\assets\machines.png" Link="Content\Glassworks\assets\machines.png" CopyToOutputDirectory="PreserveNewest" />

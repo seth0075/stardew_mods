@@ -11,6 +11,8 @@ namespace CarnivorousPlants.Core;
 
 internal static class TerrariumBrowserCompatibility
 {
+    private static Func<object, SObject, IItemDataDefinition, object>? _appendVariants;
+
     public static void Apply(string harmonyId, IModRegistry registry, IMonitor monitor)
     {
         if (!registry.IsLoaded("CJBok.ItemSpawner"))
@@ -30,22 +32,30 @@ internal static class TerrariumBrowserCompatibility
             return;
         }
 
-        var postfix = AccessTools.Method(typeof(TerrariumBrowserCompatibility), nameof(AddVariants_Postfix))
+        var append = AccessTools.Method(typeof(TerrariumBrowserCompatibility), nameof(AppendVariants))
             .MakeGenericMethod(entryType);
-        new Harmony(harmonyId).Patch(method, postfix: new HarmonyMethod(postfix));
+        _appendVariants = append.CreateDelegate<Func<object, SObject, IItemDataDefinition, object>>();
+        new Harmony(harmonyId).Patch(method,
+            postfix: new HarmonyMethod(typeof(TerrariumBrowserCompatibility), nameof(AddVariants_Postfix)));
         monitor.Log("Enabled insect terrarium variants in CJB Item Spawner.", LogLevel.Debug);
     }
 
-    private static void AddVariants_Postfix<T>(SObject? item, IItemDataDefinition itemType, ref IEnumerable<T> __result)
-        where T : class
+    // Keep the Harmony entry point non-generic so it can coexist with Glassworks' postfix.
+    private static void AddVariants_Postfix(SObject? item, IItemDataDefinition itemType, ref object __result)
     {
         if (item == null || !item.HasContextTag("carnivorousplants_insect"))
             return;
 
+        __result = _appendVariants!(__result, item, itemType);
+    }
+
+    private static object AppendVariants<T>(object original, SObject item, IItemDataDefinition itemType)
+        where T : class
+    {
         Func<T, Item> createItem = _ => TerrariumMaker.CreateProduct(item);
         var entry = (T)Activator.CreateInstance(
             typeof(T), itemType.Identifier, "InsectValley.Core_Terrarium/" + item.ItemId, createItem
         )!;
-        __result = __result.Append(entry);
+        return ((IEnumerable<T>)original).Append(entry);
     }
 }
